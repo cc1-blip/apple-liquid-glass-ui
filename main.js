@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const onStart = (e) => {
-      if (e.target.closest('button') || e.target.closest('input') || e.target.closest('.glass-slider-track') || e.target.closest('.toggle-row') || e.target.closest('.menu-header-l1') || e.target.closest('.menu-item-l2') || e.target.closest('.tree-header-l1') || e.target.closest('.tree-header-l2') || e.target.closest('.tree-leaf-l3') || e.target.closest('.app-setting-header-l1') || e.target.closest('.app-setting-header-l2') || e.target.closest('.expand-mode-btn') || e.target.closest('.l3-pill') || e.target.closest('#btn-magic-collapse') || e.target.closest('.motion-pill') || e.target.closest('#btn-sphere-trigger')) {
+      if (e.target.closest('button') || e.target.closest('input') || e.target.closest('.glass-slider-track') || e.target.closest('.toggle-row') || e.target.closest('.menu-header-l1') || e.target.closest('.menu-item-l2') || e.target.closest('.tree-header-l1') || e.target.closest('.tree-header-l2') || e.target.closest('.tree-leaf-l3') || e.target.closest('.app-setting-header-l1') || e.target.closest('.app-setting-header-l2') || e.target.closest('.expand-mode-btn') || e.target.closest('.l3-pill') || e.target.closest('#btn-magic-collapse') || e.target.closest('.motion-pill') || e.target.closest('#btn-sphere-trigger') || e.target.closest('.canvas-control-hud')) {
         return;
       }
 
@@ -262,11 +262,12 @@ document.addEventListener('DOMContentLoaded', () => {
       highestZ += 1;
       card.style.zIndex = highestZ;
 
+      const scale = canvasScale || 1;
       const workspaceRect = workspace.getBoundingClientRect();
       const cardRect = card.getBoundingClientRect();
 
-      cardStartLeft = (cardRect.left - workspaceRect.left) + workspace.scrollLeft;
-      cardStartTop = (cardRect.top - workspaceRect.top) + workspace.scrollTop;
+      cardStartLeft = (cardRect.left - workspaceRect.left) / scale;
+      cardStartTop = (cardRect.top - workspaceRect.top) / scale;
 
       dragStartX = clientX;
       dragStartY = clientY;
@@ -276,15 +277,15 @@ document.addEventListener('DOMContentLoaded', () => {
         card.style.position = 'absolute';
         card.style.left = `${cardStartLeft}px`;
         card.style.top = `${cardStartTop}px`;
-        card.style.width = `${cardRect.width}px`;
-        card.style.height = `${cardRect.height}px`;
+        card.style.width = `${cardRect.width / scale}px`;
+        card.style.height = `${cardRect.height / scale}px`;
 
         edgeResizeCard = card;
         edgeDirection = dir;
         edgeStartX = clientX;
         edgeStartY = clientY;
-        edgeStartW = cardRect.width;
-        edgeStartH = cardRect.height;
+        edgeStartW = cardRect.width / scale;
+        edgeStartH = cardRect.height / scale;
         edgeStartLeft = cardStartLeft;
         edgeStartTop = cardStartTop;
 
@@ -308,14 +309,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const mouseX = e.touches ? e.touches[0].clientX : e.clientX;
     const mouseY = e.touches ? e.touches[0].clientY : e.clientY;
+    const scale = canvasScale || 1;
 
     if (resizeRafId) cancelAnimationFrame(resizeRafId);
 
     resizeRafId = requestAnimationFrame(() => {
       if (!edgeResizeCard) return;
 
-      const dx = mouseX - edgeStartX;
-      const dy = mouseY - edgeStartY;
+      const dx = (mouseX - edgeStartX) / scale;
+      const dy = (mouseY - edgeStartY) / scale;
 
       if (edgeDirection.includes('e')) {
         const newW = Math.max(260, edgeStartW + dx);
@@ -361,10 +363,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function handleMove(e) {
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const scale = canvasScale || 1;
 
     if (pendingCard && !isDraggingCard) {
-      const dx = Math.abs(clientX - dragStartX);
-      const dy = Math.abs(clientY - dragStartY);
+      const dx = Math.abs(clientX - dragStartX) / scale;
+      const dy = Math.abs(clientY - dragStartY) / scale;
       if (dx > 8 || dy > 8) {
         isDraggingCard = true;
         activeCard = pendingCard;
@@ -373,15 +376,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const workspaceRect = workspace.getBoundingClientRect();
         const cardRect = activeCard.getBoundingClientRect();
 
-        cardStartLeft = (cardRect.left - workspaceRect.left) + workspace.scrollLeft;
-        cardStartTop = (cardRect.top - workspaceRect.top) + workspace.scrollTop;
+        cardStartLeft = (cardRect.left - workspaceRect.left) / scale;
+        cardStartTop = (cardRect.top - workspaceRect.top) / scale;
 
         activeCard.style.gridArea = 'auto';
         activeCard.style.position = 'absolute';
         activeCard.style.left = `${cardStartLeft}px`;
         activeCard.style.top = `${cardStartTop}px`;
-        activeCard.style.width = `${cardRect.width}px`;
-        activeCard.style.height = `${cardRect.height}px`;
+        activeCard.style.width = `${cardRect.width / scale}px`;
+        activeCard.style.height = `${cardRect.height / scale}px`;
 
         const state = cardStates.get(activeCard);
         if (state) {
@@ -395,8 +398,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (activeCard && isDraggingCard) {
-      const deltaX = clientX - dragStartX;
-      const deltaY = clientY - dragStartY;
+      const deltaX = (clientX - dragStartX) / scale;
+      const deltaY = (clientY - dragStartY) / scale;
       activeCard.style.left = `${cardStartLeft + deltaX}px`;
       activeCard.style.top = `${cardStartTop + deltaY}px`;
     }
