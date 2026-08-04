@@ -1335,23 +1335,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnToggleDock = document.getElementById('btn-toggle-dock');
 
   function toggleFooterDock(e) {
-    if (e) e.stopPropagation();
+    if (e) {
+      e.stopPropagation();
+      if (typeof e.preventDefault === 'function') e.preventDefault();
+    }
     if (!customizerFooter) return;
 
-    const willCollapse = !customizerFooter.classList.contains('is-collapsed');
-    if (willCollapse) {
-      customizerFooter.classList.add('is-collapsed');
-      customizerFooter.classList.add('is-mobile-collapsed');
-      showToast('极光控制台已收起至右下角');
-    } else {
+    const isCurrentlyCollapsed = customizerFooter.classList.contains('is-collapsed');
+    if (isCurrentlyCollapsed) {
       customizerFooter.classList.remove('is-collapsed');
       customizerFooter.classList.remove('is-mobile-collapsed');
       showToast('极光控制台已展开');
+    } else {
+      customizerFooter.classList.add('is-collapsed');
+      customizerFooter.classList.add('is-mobile-collapsed');
+      showToast('极光控制台已收起至右下角');
     }
   }
 
-  if (collapsedDockIcon) collapsedDockIcon.addEventListener('click', toggleFooterDock);
-  if (btnToggleDock) btnToggleDock.addEventListener('click', toggleFooterDock);
+  if (collapsedDockIcon) {
+    collapsedDockIcon.addEventListener('click', toggleFooterDock);
+    collapsedDockIcon.addEventListener('touchstart', toggleFooterDock, { passive: false });
+  }
+
+  if (btnToggleDock) {
+    btnToggleDock.addEventListener('click', toggleFooterDock);
+    btnToggleDock.addEventListener('touchstart', toggleFooterDock, { passive: false });
+  }
+
   if (customizerFooter) {
     customizerFooter.addEventListener('click', (e) => {
       if (customizerFooter.classList.contains('is-collapsed')) {
