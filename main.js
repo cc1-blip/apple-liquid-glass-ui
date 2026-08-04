@@ -1329,20 +1329,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Mobile Footer Collapsible Dock Listener
+  // Universal Bottom Customizer Dock Collapsible Listener (Desktop & Mobile)
   const customizerFooter = document.getElementById('customizer-footer');
   const mobileFooterToggle = document.getElementById('mobile-footer-toggle');
 
   if (mobileFooterToggle && customizerFooter) {
     if (window.innerWidth <= 768) {
+      customizerFooter.classList.add('is-collapsed');
       customizerFooter.classList.add('is-mobile-collapsed');
     }
 
     mobileFooterToggle.addEventListener('click', (e) => {
       e.stopPropagation();
+      customizerFooter.classList.toggle('is-collapsed');
       customizerFooter.classList.toggle('is-mobile-collapsed');
-      const isCollapsed = customizerFooter.classList.contains('is-mobile-collapsed');
-      showToast(isCollapsed ? '控制台面板已收起折叠' : '控制台面板已展开');
+      const isCollapsed = customizerFooter.classList.contains('is-collapsed');
+      showToast(isCollapsed ? '极光控制台已折叠收起' : '极光控制台已展开');
     });
   }
 

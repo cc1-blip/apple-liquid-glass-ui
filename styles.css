@@ -978,24 +978,44 @@ body {
   gap: 6px;
 }
 
+/* Universal Collapsible Customizer Bottom Dock Spec (Desktop & Mobile) */
+.footer-toggle-bar,
 .mobile-footer-toggle {
-  display: none;
-}
-
-.customizer-body-wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
   width: 100%;
-  flex-wrap: wrap;
+  padding: 4px 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.m-toggle-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-toggle-hint {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-right: 8px;
+}
+
+.toggle-chevron {
+  font-size: 0.85rem;
+  color: #fff;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .customizer-bar-glass {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px 28px;
+  gap: 8px;
+  padding: 10px 24px;
   background: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
@@ -1005,6 +1025,37 @@ body {
   flex-shrink: 0;
   position: relative;
   z-index: 1000;
+  transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.customizer-body-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  flex-wrap: wrap;
+  max-height: 400px;
+  opacity: 1;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.35s ease,
+              padding 0.35s ease;
+}
+
+/* Universal Collapsed State (Desktop & Mobile): Sleek Glass Pill Dock */
+.customizer-bar-glass.is-collapsed .customizer-body-wrapper,
+.customizer-bar-glass.is-mobile-collapsed .customizer-body-wrapper {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+}
+
+.customizer-bar-glass.is-collapsed .toggle-chevron,
+.customizer-bar-glass.is-mobile-collapsed .toggle-chevron {
+  transform: rotate(180deg) !important;
 }
 
 .canvas-zoom-inline {
