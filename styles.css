@@ -2332,3 +2332,125 @@ body.tint-rose .glass-card {
   from { height: 30%; background: rgba(255,255,255,0.2); }
   to   { height: 100%; background: rgba(0, 113, 227, 0.7); }
 }
+
+/* ==========================================================================
+   Mobile Responsive & Touch Optimization Suite (iOS & Android)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  /* 1. Mobile Top Toolbar: Touch Scrollable Compact Bar */
+  .top-control-bar {
+    width: calc(100% - 16px);
+    margin: 8px auto;
+    padding: 10px 12px;
+    gap: 12px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    touch-action: pan-x;
+  }
+
+  .param-group {
+    flex-shrink: 0;
+    gap: 6px;
+    min-width: 135px;
+  }
+
+  .param-slider {
+    width: 75px;
+  }
+
+  .tint-picker-group {
+    flex-shrink: 0;
+  }
+
+  .toggle-actions {
+    flex-shrink: 0;
+  }
+
+  /* 2. Workspace Layout: Fluid Vertical Scrollable Column Feed */
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 12px;
+    gap: 16px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+
+  .glass-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-top: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Specific Mobile Card Height & Padding Adjustments */
+  .glass-card.resizing {
+    transition: none !important;
+  }
+
+  /* Collapsible Card 12 Mobile Anchoring */
+  #card-collapse {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  #card-collapse.is-collapsed {
+    width: 36px !important;
+    height: 36px !important;
+    margin-left: auto !important;
+    margin-right: 12px !important;
+    margin-top: 12px !important;
+  }
+
+  /* Control Center Sliders Group on Mobile */
+  .glass-sliders-group {
+    justify-content: space-around;
+    width: 100%;
+  }
+
+  .glass-slider-track {
+    width: 56px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Ultra-compact phone screens (e.g. iPhone SE / 13 Pro / Galaxy) */
+  .top-control-bar {
+    padding: 8px 10px;
+    gap: 10px;
+  }
+
+  .param-group label {
+    font-size: 0.68rem;
+  }
+
+  .param-val {
+    font-size: 0.68rem;
+  }
+
+  .glass-card-header {
+    padding: 12px 14px;
+  }
+
+  .glass-title {
+    font-size: 0.88rem;
+  }
+
+  /* Touch Haptic Active Effects for Mobile Tactile Response */
+  .glass-btn:active,
+  .btn-icon:active,
+  .tint-swatch:active,
+  .magic-collapse-btn:active {
+    transform: scale(0.93) !important;
+  }
+}

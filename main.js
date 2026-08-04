@@ -250,13 +250,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    card.addEventListener('mousedown', (e) => {
-      // Ignore clicks on sliders, buttons, or interactive elements inside card
+    const onStart = (e) => {
       if (e.target.closest('button') || e.target.closest('input') || e.target.closest('.glass-slider-track') || e.target.closest('.toggle-row') || e.target.closest('.menu-header-l1') || e.target.closest('.menu-item-l2') || e.target.closest('.tree-header-l1') || e.target.closest('.tree-header-l2') || e.target.closest('.tree-leaf-l3') || e.target.closest('.app-setting-header-l1') || e.target.closest('.app-setting-header-l2') || e.target.closest('.expand-mode-btn') || e.target.closest('.l3-pill') || e.target.closest('#btn-magic-collapse') || e.target.closest('.motion-pill') || e.target.closest('#btn-sphere-trigger')) {
         return;
       }
 
-      const dir = getEdgeDirection(card, e);
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const dir = e.touches ? '' : getEdgeDirection(card, e);
 
       highestZ += 1;
       card.style.zIndex = highestZ;
@@ -264,15 +265,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const workspaceRect = workspace.getBoundingClientRect();
       const cardRect = card.getBoundingClientRect();
 
-      // Account for workspace scrollLeft and scrollTop to prevent jumping on rightmost cards
       cardStartLeft = (cardRect.left - workspaceRect.left) + workspace.scrollLeft;
       cardStartTop = (cardRect.top - workspaceRect.top) + workspace.scrollTop;
 
-      dragStartX = e.clientX;
-      dragStartY = e.clientY;
+      dragStartX = clientX;
+      dragStartY = clientY;
 
       if (dir !== '') {
-        // Border edge click -> Native Edge Resizing
         card.style.gridArea = 'auto';
         card.style.position = 'absolute';
         card.style.left = `${cardStartLeft}px`;
@@ -282,8 +281,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         edgeResizeCard = card;
         edgeDirection = dir;
-        edgeStartX = e.clientX;
-        edgeStartY = e.clientY;
+        edgeStartX = clientX;
+        edgeStartY = clientY;
         edgeStartW = cardRect.width;
         edgeStartH = cardRect.height;
         edgeStartLeft = cardStartLeft;
@@ -293,11 +292,13 @@ document.addEventListener('DOMContentLoaded', () => {
         document.addEventListener('mousemove', onEdgeResizeMove);
         document.addEventListener('mouseup', onEdgeResizeStop);
       } else {
-        // Store pending card for potential drag operation
         pendingCard = card;
         isDraggingCard = false;
       }
-    });
+    };
+
+    card.addEventListener('mousedown', onStart);
+    card.addEventListener('touchstart', onStart, { passive: true });
   });
 
   let resizeRafId = null;
@@ -305,8 +306,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function onEdgeResizeMove(e) {
     if (!edgeResizeCard) return;
 
-    const mouseX = e.clientX;
-    const mouseY = e.clientY;
+    const mouseX = e.touches ? e.touches[0].clientX : e.clientX;
+    const mouseY = e.touches ? e.touches[0].clientY : e.clientY;
 
     if (resizeRafId) cancelAnimationFrame(resizeRafId);
 
@@ -353,14 +354,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     document.removeEventListener('mousemove', onEdgeResizeMove);
     document.removeEventListener('mouseup', onEdgeResizeStop);
+    document.removeEventListener('touchmove', onEdgeResizeMove);
+    document.removeEventListener('touchend', onEdgeResizeStop);
   }
 
-  document.addEventListener('mousemove', (e) => {
+  function handleMove(e) {
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
     if (pendingCard && !isDraggingCard) {
-      const dx = Math.abs(e.clientX - dragStartX);
-      const dy = Math.abs(e.clientY - dragStartY);
-      if (dx > 4 || dy > 4) {
-        // User actually moved mouse > 4px -> Start Dragging!
+      const dx = Math.abs(clientX - dragStartX);
+      const dy = Math.abs(clientY - dragStartY);
+      if (dx > 8 || dy > 8) {
         isDraggingCard = true;
         activeCard = pendingCard;
         activeCard.classList.add('dragging');
@@ -390,14 +395,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (activeCard && isDraggingCard) {
-      const deltaX = e.clientX - dragStartX;
-      const deltaY = e.clientY - dragStartY;
+      const deltaX = clientX - dragStartX;
+      const deltaY = clientY - dragStartY;
       activeCard.style.left = `${cardStartLeft + deltaX}px`;
       activeCard.style.top = `${cardStartTop + deltaY}px`;
     }
-  });
+  }
 
-  document.addEventListener('mouseup', () => {
+  function handleStop() {
     pendingCard = null;
     if (activeCard) {
       activeCard.classList.remove('dragging');
@@ -405,7 +410,13 @@ document.addEventListener('DOMContentLoaded', () => {
       activeCard = null;
       isDraggingCard = false;
     }
-  });
+  }
+
+  document.addEventListener('mousemove', handleMove);
+  document.addEventListener('touchmove', handleMove, { passive: true });
+
+  document.addEventListener('mouseup', handleStop);
+  document.addEventListener('touchend', handleStop);
 
   // Layer Overlap Reset Mode Button
   const toggleLayerModeBtn = document.getElementById('toggle-layer-mode');
