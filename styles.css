@@ -985,9 +985,28 @@ body {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 4px 6px;
+  padding: 6px 12px;
   cursor: pointer;
   user-select: none;
+  border-radius: 12px;
+  transition: background 0.25s ease;
+}
+
+.footer-toggle-bar:hover,
+.mobile-footer-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-collapse-dock {
+  background: rgba(0, 113, 227, 0.55) !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 2px 10px rgba(0, 113, 227, 0.4) !important;
+  font-weight: 600 !important;
+}
+
+.btn-collapse-dock:hover {
+  background: rgba(0, 113, 227, 0.85) !important;
 }
 
 .m-toggle-title {

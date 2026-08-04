@@ -1332,24 +1332,34 @@ document.addEventListener('DOMContentLoaded', () => {
   // Universal Bottom Customizer Dock Collapsible Listener (Desktop & Mobile)
   const customizerFooter = document.getElementById('customizer-footer');
   const mobileFooterToggle = document.getElementById('mobile-footer-toggle');
+  const btnToggleDock = document.getElementById('btn-toggle-dock');
+  const dockBtnIcon = document.getElementById('dock-btn-icon');
+  const dockBtnText = document.getElementById('dock-btn-text');
 
-  if (mobileFooterToggle && customizerFooter) {
-    if (window.innerWidth <= 768) {
-      customizerFooter.classList.add('is-collapsed');
-      customizerFooter.classList.add('is-mobile-collapsed');
-    }
+  function toggleFooterDock(e) {
+    if (e) e.stopPropagation();
+    if (!customizerFooter) return;
 
-    mobileFooterToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      customizerFooter.classList.toggle('is-collapsed');
-      customizerFooter.classList.toggle('is-mobile-collapsed');
-      const isCollapsed = customizerFooter.classList.contains('is-collapsed');
-      showToast(isCollapsed ? '极光控制台已折叠收起' : '极光控制台已展开');
-    });
+    customizerFooter.classList.toggle('is-collapsed');
+    customizerFooter.classList.toggle('is-mobile-collapsed');
+
+    const isCollapsed = customizerFooter.classList.contains('is-collapsed');
+    if (dockBtnIcon) dockBtnIcon.className = isCollapsed ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
+    if (dockBtnText) dockBtnText.textContent = isCollapsed ? '展开控制栏' : '收起控制栏';
+
+    showToast(isCollapsed ? '极光控制台已折叠收起' : '极光控制台已展开');
+  }
+
+  if (mobileFooterToggle) mobileFooterToggle.addEventListener('click', toggleFooterDock);
+  if (btnToggleDock) btnToggleDock.addEventListener('click', toggleFooterDock);
+
+  if (customizerFooter && window.innerWidth <= 768) {
+    customizerFooter.classList.add('is-collapsed');
+    customizerFooter.classList.add('is-mobile-collapsed');
   }
 
   // Stop propagation on customizer inputs so range slider dragging never triggers canvas panning
-  document.querySelectorAll('input[type="range"], .customizer-bar-glass, .customizer-group, .customizer-switches, .mobile-footer-toggle').forEach(el => {
+  document.querySelectorAll('input[type="range"], .customizer-bar-glass, .customizer-group, .customizer-switches, .mobile-footer-toggle, .btn-collapse-dock').forEach(el => {
     el.addEventListener('mousedown', (e) => e.stopPropagation());
     el.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
   });
