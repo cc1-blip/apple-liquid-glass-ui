@@ -2430,62 +2430,108 @@ body.tint-rose .glass-card {
    ========================================================================== */
 
 @media (max-width: 768px) {
-  /* 1. Mobile App Viewport Container */
+  /* 1. Mobile Viewport Container */
   .app-container {
     height: auto !important;
     min-height: 100dvh;
-    padding: 8px 10px 140px 10px !important;
+    padding: 6px 8px 120px 8px !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
   }
 
-  /* 2. Mobile Navbar: Compact Touch Scrollable Presets */
+  /* 2. Mobile Compact Navbar */
   .navbar-glass {
-    padding: 8px 12px !important;
-    gap: 8px !important;
-    flex-wrap: wrap !important;
-    border-radius: 16px !important;
+    padding: 6px 10px !important;
+    gap: 6px !important;
+    border-radius: 14px !important;
+  }
+
+  .nav-brand span {
+    font-size: 0.95rem;
+  }
+
+  .badge-v {
+    display: none;
   }
 
   .nav-presets {
     width: 100%;
     overflow-x: auto;
     flex-wrap: nowrap;
-    padding: 4px;
+    padding: 3px;
     -webkit-overflow-scrolling: touch;
   }
 
   .preset-btn {
     flex-shrink: 0;
-    padding: 6px 12px;
-    font-size: 0.78rem;
+    padding: 4px 10px;
+    font-size: 0.75rem;
   }
 
-  /* 3. Mobile Workspace Layout: Fluid Single-Column Vertical Feed (Zero Truncation) */
+  /* 3. Mobile Workspace Layout: Single Column Feed with Compact Cards */
   .playground-workspace {
     display: flex !important;
     flex-direction: column !important;
     width: 100% !important;
-    padding: 10px 0 140px 0 !important;
-    gap: 16px !important;
+    padding: 8px 0 120px 0 !important;
+    gap: 12px !important;
     transform: none !important;
     overflow: visible !important;
   }
 
-  /* 4. Mobile Glass Card Spec: 100% Full Width Response */
+  /* 4. Compact Card Dimensions on Mobile Phones */
   .glass-card {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
+    padding: 12px 14px !important;
     margin: 0 !important;
     box-sizing: border-box !important;
+    border-radius: 18px !important;
   }
 
-  .glass-card.resizing {
-    transition: none !important;
+  .glass-card-header {
+    padding: 8px 10px !important;
+    margin-bottom: 8px !important;
   }
 
-  /* 5. Ultra-Compact Collapsible Bottom Customizer Footer on Mobile Phone */
+  .glass-title {
+    font-size: 0.82rem !important;
+  }
+
+  .card-badge {
+    font-size: 0.65rem !important;
+    padding: 2px 6px !important;
+  }
+
+  .card-desc {
+    font-size: 0.75rem !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* Compact Music Player Card on Mobile */
+  .album-frame {
+    width: 80px !important;
+    height: 80px !important;
+    border-radius: 14px !important;
+  }
+
+  .track-title {
+    font-size: 0.9rem !important;
+  }
+
+  .track-artist {
+    font-size: 0.75rem !important;
+  }
+
+  /* Compact Terminal Console on Mobile */
+  .terminal-body {
+    max-height: 160px !important;
+    font-size: 0.72rem !important;
+    padding: 8px !important;
+  }
+
+  /* 5. Sleek Apple VisionOS Bottom Sheet Drawer on Mobile */
   .mobile-footer-toggle {
     display: flex !important;
     align-items: center;
@@ -2496,7 +2542,7 @@ body.tint-rose .glass-card {
   }
 
   .m-toggle-title {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 600;
     color: #fff;
     display: flex;
@@ -2505,31 +2551,30 @@ body.tint-rose .glass-card {
   }
 
   .m-toggle-hint {
-    font-size: 0.72rem;
-    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.55);
   }
 
   .toggle-chevron {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: #fff;
     transition: transform 0.3s ease;
   }
 
   .customizer-bar-glass {
     position: fixed !important;
-    bottom: 12px !important;
-    left: 12px !important;
-    right: 12px !important;
-    width: calc(100% - 24px) !important;
-    padding: 10px 14px !important;
-    gap: 8px !important;
-    border-radius: 20px !important;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    bottom: 8px !important;
+    left: 8px !important;
+    right: 8px !important;
+    width: calc(100% - 16px) !important;
+    padding: 8px 12px !important;
+    gap: 6px !important;
+    border-radius: 18px !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
     z-index: 9999 !important;
     transition: all 0.3s var(--spring-ease);
   }
 
-  /* Default Collapsed State on Mobile: Only 42px Height Sleek Pill Bar! */
   .customizer-bar-glass.is-mobile-collapsed .customizer-body-wrapper {
     display: none !important;
   }
@@ -2538,44 +2583,83 @@ body.tint-rose .glass-card {
     transform: rotate(180deg);
   }
 
+  /* 2-Column Compact Grid for Sliders on Mobile */
   .customizer-body-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
     width: 100%;
-    max-height: 42vh;
+    max-height: 44vh;
     overflow-y: auto;
-    padding-top: 8px;
+    padding-top: 6px;
     -webkit-overflow-scrolling: touch;
   }
 
   .customizer-group {
-    min-width: 125px;
+    min-width: 0 !important;
+    gap: 3px !important;
+  }
+
+  .customizer-group label {
+    font-size: 0.68rem !important;
+  }
+
+  .customizer-group input[type="range"] {
+    height: 4px !important;
+  }
+
+  .customizer-group input[type="range"]::-webkit-slider-thumb {
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  .tint-group {
+    grid-column: span 2 !important;
   }
 
   .customizer-switches {
-    flex-wrap: wrap;
-    gap: 6px;
+    grid-column: span 2 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
     width: 100%;
+    padding-top: 4px;
   }
 
   .switch-toggle {
-    padding: 6px 10px;
-    font-size: 0.75rem;
+    padding: 4px 8px !important;
+    font-size: 0.7rem !important;
+    border-radius: 8px !important;
   }
 
-  /* 6. Card 12 Mobile Collapsible Anchoring */
+  .canvas-zoom-inline {
+    padding: 2px 6px !important;
+    gap: 4px !important;
+  }
+
+  .hud-btn {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .hud-zoom-val {
+    font-size: 0.72rem !important;
+    min-width: 35px !important;
+  }
+
+  /* Card 12 Collapsible Pill on Mobile */
   #card-collapse {
     width: 100% !important;
     height: auto !important;
   }
 
   #card-collapse.is-collapsed {
-    width: 36px !important;
-    height: 36px !important;
+    width: 34px !important;
+    height: 34px !important;
     margin-left: auto !important;
-    margin-right: 10px !important;
-    margin-top: 10px !important;
+    margin-right: 8px !important;
+    margin-top: 8px !important;
   }
 
   /* Touch Haptic Active Effects for Mobile Tactile Response */
