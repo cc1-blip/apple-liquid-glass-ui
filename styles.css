@@ -328,6 +328,10 @@ body {
   text-align: center;
 }
 
+.canvas-control-hud {
+  display: none !important;
+}
+
 /* 360° Infinite Spatial Canvas & Viewport Spec */
 .app-container {
   overflow: hidden;
@@ -346,7 +350,7 @@ body {
   gap: 24px;
   position: relative;
   overflow: visible;
-  padding: 40px;
+  padding: 40px 40px 140px 40px;
   transform-origin: 0 0;
   cursor: grab;
 }
@@ -974,7 +978,6 @@ body {
   gap: 6px;
 }
 
-/* Customizer Bar Glass Footer */
 .customizer-bar-glass {
   display: flex;
   align-items: center;
@@ -989,6 +992,18 @@ body {
   box-shadow: var(--glass-inset-light), 0 10px 30px rgba(0, 0, 0, 0.3);
   flex-shrink: 0;
   flex-wrap: wrap;
+  position: relative;
+  z-index: 1000;
+}
+
+.canvas-zoom-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 4px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .customizer-group {

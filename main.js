@@ -1323,9 +1323,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Stop propagation on customizer inputs so range slider dragging never triggers canvas panning
+  document.querySelectorAll('input[type="range"], .customizer-bar-glass, .customizer-group, .customizer-switches').forEach(el => {
+    el.addEventListener('mousedown', (e) => e.stopPropagation());
+    el.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+  });
+
   // 3. Canvas Background Panning (Mouse Drag / Touch Drag on Empty Background)
   document.addEventListener('mousedown', (e) => {
-    if (e.target.closest('button, input, a, .glass-card, .navbar-glass, .canvas-control-hud, .top-control-bar, .settings-toolbar, .glass-subcard, .setting-item, .glass-slider-track, .glass-btn, .tint-swatch, .preset-btn, .icon-btn')) {
+    if (e.target.closest('button, input, a, label, footer, .glass-card, .navbar-glass, .customizer-bar-glass, .customizer-group, .customizer-switches, .canvas-control-hud, .top-control-bar, .settings-toolbar, .glass-subcard, .setting-item, .glass-slider-track, .glass-btn, .tint-swatch, .preset-btn, .icon-btn, .switch-toggle')) {
       return;
     }
     isCanvasPanning = true;
@@ -1360,7 +1366,7 @@ document.addEventListener('DOMContentLoaded', () => {
       );
       initialScale = canvasScale;
     } else if (e.touches.length === 1) {
-      if (e.target.closest('button, input, a, .glass-card, .navbar-glass, .canvas-control-hud, .top-control-bar, .settings-toolbar, .glass-subcard, .setting-item, .glass-slider-track, .glass-btn, .tint-swatch, .preset-btn, .icon-btn')) {
+      if (e.target.closest('button, input, a, label, footer, .glass-card, .navbar-glass, .customizer-bar-glass, .customizer-group, .customizer-switches, .canvas-control-hud, .top-control-bar, .settings-toolbar, .glass-subcard, .setting-item, .glass-slider-track, .glass-btn, .tint-swatch, .preset-btn, .icon-btn, .switch-toggle')) {
         return;
       }
       isCanvasPanning = true;

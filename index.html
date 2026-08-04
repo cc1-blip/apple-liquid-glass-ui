@@ -69,14 +69,6 @@
       </div>
     </header>
 
-    <!-- Floating Infinite Spatial Canvas Controller HUD -->
-    <div class="canvas-control-hud" id="canvas-control-hud">
-      <button class="hud-btn" id="btn-zoom-out" title="缩小画布"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
-      <span class="hud-zoom-val" id="hud-zoom-val">100%</span>
-      <button class="hud-btn" id="btn-zoom-in" title="放大画布"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-      <button class="hud-btn reset-hud" id="btn-reset-canvas" title="复位画布居中"><i class="fa-solid fa-crosshairs"></i> 复位视界</button>
-    </div>
-
     <!-- Main Interactive Playground Workspace -->
     <main class="playground-workspace" id="playground-workspace">
 
@@ -829,8 +821,16 @@
         <button class="switch-toggle active" id="toggle-tilt">
           <i class="fa-solid fa-compass"></i> 3D 倾斜
         </button>
+
+        <div class="canvas-zoom-inline">
+          <button class="hud-btn" id="btn-zoom-out" title="缩小画布"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+          <span class="hud-zoom-val" id="hud-zoom-val">100%</span>
+          <button class="hud-btn" id="btn-zoom-in" title="放大画布"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+          <button class="switch-toggle" id="btn-reset-canvas" title="复位画布居中"><i class="fa-solid fa-crosshairs"></i> 复位视界</button>
+        </div>
+
         <button class="switch-toggle" id="reset-params">
-          <i class="fa-solid fa-rotate-left"></i> 重置
+          <i class="fa-solid fa-rotate-left"></i> 重置参数
         </button>
       </div>
     </footer>
