@@ -1015,7 +1015,10 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('卡片已收缩为 36px 浮动单球（按住拖拽 / 点击展开）');
     } else {
       // Expanding out from current sphere position!
-      if (cardCollapse.style.position === 'absolute' && cardCollapse.dataset.savedDragL) {
+      if (window.innerWidth <= 768) {
+        cardCollapse.style.width = '';
+        cardCollapse.style.height = '';
+      } else if (cardCollapse.style.position === 'absolute' && cardCollapse.dataset.savedDragL) {
         const sphereL = parseFloat(cardCollapse.style.left) || 0;
         const sphereT = parseFloat(cardCollapse.style.top) || 0;
         cardCollapse.style.left = `${sphereL - 330}px`;
@@ -1329,16 +1332,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Universal Bottom Customizer Dock Collapsible Listener (Fixed Sphere Morphing)
+  // Universal Bottom Customizer Dock Collapsible Listener (Fixed Sphere Morphing with 300ms Debounce)
   const customizerFooter = document.getElementById('customizer-footer');
   const collapsedDockIcon = document.getElementById('collapsed-dock-icon');
   const btnToggleDock = document.getElementById('btn-toggle-dock');
+  let lastDockToggleTime = 0;
 
   function toggleFooterDock(e) {
     if (e) {
-      e.stopPropagation();
-      if (typeof e.preventDefault === 'function') e.preventDefault();
+      if (e.stopPropagation) e.stopPropagation();
     }
+    const now = Date.now();
+    if (now - lastDockToggleTime < 300) return; // Prevent double-trigger within 300ms
+    lastDockToggleTime = now;
+
     if (!customizerFooter) return;
 
     const isCurrentlyCollapsed = customizerFooter.classList.contains('is-collapsed');
@@ -1355,12 +1362,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (collapsedDockIcon) {
     collapsedDockIcon.addEventListener('click', toggleFooterDock);
-    collapsedDockIcon.addEventListener('touchstart', toggleFooterDock, { passive: false });
   }
 
   if (btnToggleDock) {
     btnToggleDock.addEventListener('click', toggleFooterDock);
-    btnToggleDock.addEventListener('touchstart', toggleFooterDock, { passive: false });
   }
 
   if (customizerFooter) {
