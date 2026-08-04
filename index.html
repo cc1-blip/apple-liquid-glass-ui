@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple Liquid Glass UI Studio - 苹果空间毛玻璃极光交互演示</title>
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=SF+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-ios-dark">
+
+  <!-- Dynamic Wallpaper Canvas Engine -->
+  <canvas id="wallpaper-canvas"></canvas>
+  <div class="wallpaper-overlay"></div>
+
+  <!-- Main UI Container -->
+  <div class="app-container">
+
+    <!-- Navigation Header (Glass Pill Navigation) -->
+    <header class="navbar-glass">
+      <div class="nav-brand">
+        <i class="fa-brands fa-apple apple-logo"></i>
+        <span>Liquid Glass Studio</span>
+        <span class="badge-v">iOS 18 / VisionOS</span>
+      </div>
+
+      <!-- Dynamic Island Compact Status Pill -->
+      <div class="dynamic-island-container">
+        <div class="dynamic-island" id="dynamic-island">
+          <div class="di-content di-collapsed">
+            <div class="di-left">
+              <span class="pulse-dot"></span>
+              <span class="di-title">AirPods Pro</span>
+            </div>
+            <div class="di-right">
+              <i class="fa-solid fa-battery-three-quarters battery-icon"></i>
+              <span class="di-battery">85%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-presets">
+        <button class="preset-btn active" data-wallpaper="aurora">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> 极光流体
+        </button>
+        <button class="preset-btn" data-wallpaper="sequoia">
+          <i class="fa-solid fa-mountain-sun"></i> macOS Sequoia
+        </button>
+        <button class="preset-btn" data-wallpaper="ios18">
+          <i class="fa-solid fa-wave-square"></i> iOS 18 Colorful
+        </button>
+        <button class="preset-btn" data-wallpaper="cosmic">
+          <i class="fa-solid fa-moon"></i> 深空暗黑
+        </button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="toggle-layer-mode" title="重叠对比模式">
+          <i class="fa-solid fa-layer-group"></i>
+        </button>
+        <button class="icon-btn" id="toggle-dark-mode" title="切换深浅色彩">
+          <i class="fa-solid fa-circle-half-stroke"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Playground Workspace -->
+    <main class="playground-workspace">
+
+      <!-- Glass Card 1: Control Center (iOS / macOS Style Stack) -->
+      <div class="glass-card control-center-card draggable-card" id="card-control-center" style="grid-area: ctrl;">
+        <div class="glass-card-header layer-parallax-3d" data-depth="25">
+          <div class="glass-title"><i class="fa-solid fa-sliders"></i> 控制中心 (Control Center)</div>
+          <div class="card-badge">双层叠加</div>
+        </div>
+
+        <div class="control-grid layer-parallax-3d" data-depth="15">
+          <!-- Connectivity Glass Group -->
+          <div class="glass-subcard connectivity-group">
+            <div class="toggle-row active">
+              <div class="toggle-icon"><i class="fa-solid fa-wifi"></i></div>
+              <div class="toggle-info">
+                <span class="toggle-label">无线局域网</span>
+                <span class="toggle-sub">Apple_5G_Pro</span>
+              </div>
+            </div>
+            <div class="toggle-row active">
+              <div class="toggle-icon"><i class="fa-brands fa-bluetooth-b"></i></div>
+              <div class="toggle-info">
+                <span class="toggle-label">蓝牙</span>
+                <span class="toggle-sub">3 个设备</span>
+              </div>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+              <div class="toggle-info">
+                <span class="toggle-label">隔空投送</span>
+                <span class="toggle-sub">仅限联系人</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vertical Glass Sliders -->
+          <div class="glass-sliders-group">
+            <div class="glass-slider-container">
+              <div class="glass-slider-track" id="brightness-track">
+                <div class="glass-slider-fill" style="height: 75%;"></div>
+                <div class="glass-slider-icon"><i class="fa-solid fa-sun"></i></div>
+              </div>
+              <span class="slider-val">75%</span>
+            </div>
+            <div class="glass-slider-container">
+              <div class="glass-slider-track" id="volume-track">
+                <div class="glass-slider-fill" style="height: 60%;"></div>
+                <div class="glass-slider-icon"><i class="fa-solid fa-volume-high"></i></div>
+              </div>
+              <span class="slider-val">60%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specular Hairline Inner Card -->
+        <div class="glass-subcard airplay-row layer-parallax-3d" data-depth="20">
+          <i class="fa-solid fa-tv"></i>
+          <span>隔空播放 (AirPlay 镜像到 4K Display)</span>
+          <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </div>
+
+        <div class="specular-glare"></div>
+      </div>
+
+      <!-- Glass Card 2: macOS Window (Interactive Inspector) -->
+      <div class="glass-card window-card draggable-card" id="card-window" style="grid-area: win;">
+        <div class="window-titlebar layer-parallax-3d" data-depth="25">
+          <div class="window-controls">
+            <span class="win-btn win-close"></span>
+            <span class="win-btn win-min"></span>
+            <span class="win-btn win-max"></span>
+          </div>
+          <div class="window-title"><i class="fa-solid fa-code"></i> AppleLiquidGlass.swift</div>
+          <div class="window-actions">
+            <button class="win-icon-btn" id="btn-copy-css" title="复制代码"><i class="fa-regular fa-copy"></i></button>
+          </div>
+        </div>
+
+        <div class="window-content layer-parallax-3d" data-depth="15">
+          <div class="window-sidebar">
+            <div class="sidebar-item active"><i class="fa-solid fa-wand-magic-sparkles"></i> 核心滤镜</div>
+            <div class="sidebar-item"><i class="fa-solid fa-border-all"></i> 连续曲率</div>
+            <div class="sidebar-item"><i class="fa-solid fa-lightbulb"></i> 双重发丝</div>
+            <div class="sidebar-item"><i class="fa-solid fa-cubes"></i> 3D 浮动</div>
+          </div>
+          <div class="window-code-panel">
+            <pre class="code-block"><code id="code-output">/* 苹果规范 Apple Liquid Glass Dynamic CSS */
+.apple-frosted-glass {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(32px) saturate(190%) contrast(105%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%) contrast(105%);
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 
+    0 30px 60px rgba(0, 0, 0, 0.32),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.25);
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="specular-glare"></div>
+      </div>
+
+      <!-- Glass Card 3: Overlapping Stack Demonstration Card -->
+      <div class="glass-card overlap-card draggable-card" id="card-overlap" style="grid-area: stack;">
+        <div class="glass-card-header layer-parallax-3d" data-depth="25">
+          <div class="glass-title"><i class="fa-solid fa-layer-group"></i> 覆盖逻辑与模糊加叠</div>
+          <div class="card-badge">多层透射</div>
+        </div>
+        <p class="card-desc layer-parallax-3d" data-depth="15">
+          拖拽此卡片覆盖到上方控制中心或代码面板上，实时体验 <strong>Apple 动态多重 Backdrop-Filter 叠加折射与高饱和度模糊</strong> 效果。
+        </p>
+        <div class="specular-glare"></div>
+      </div>
+
+      <!-- Glass Card 4: Apple Music Player (Visual Material Blur & Ambient Glow) -->
+      <div class="glass-card music-card draggable-card" id="card-music" style="grid-area: music;">
+        <div class="music-cover-backdrop" style="background-image: url('https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=600&auto=format&fit=crop&q=80');"></div>
+        <div class="music-glass-overlay">
+          <div class="music-header layer-parallax-3d" data-depth="25">
+            <span class="playing-status"><i class="fa-solid fa-compact-disc spin" id="music-disc-icon"></i> 正在播放</span>
+            <button class="glass-btn-icon"><i class="fa-solid fa-ellipsis"></i></button>
+          </div>
+
+          <div class="music-body layer-parallax-3d" data-depth="35">
+            <div class="album-frame" id="album-frame">
+              <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=300&auto=format&fit=crop&q=80" alt="Album Cover">
+            </div>
+            <div class="track-details">
+              <h3 class="track-title">Midnight City (Apple Glass Mix)</h3>
+              <p class="track-artist">M83 • Digital Shade Edition</p>
+            </div>
+          </div>
+
+          <div class="music-progress-bar layer-parallax-3d" data-depth="20">
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 42%;"></div>
+            </div>
+            <div class="progress-time">
+              <span>1:42</span>
+              <span>4:03</span>
+            </div>
+          </div>
+
+          <div class="music-controls layer-parallax-3d" data-depth="30">
+            <button class="music-btn"><i class="fa-solid fa-shuffle"></i></button>
+            <button class="music-btn"><i class="fa-solid fa-backward-step"></i></button>
+            <button class="music-btn play-btn" id="music-play-btn"><i class="fa-solid fa-pause"></i></button>
+            <button class="music-btn"><i class="fa-solid fa-forward-step"></i></button>
+            <button class="music-btn"><i class="fa-solid fa-repeat"></i></button>
+          </div>
+        </div>
+
+        <div class="specular-glare"></div>
+      </div>
+
+      <!-- Glass Card 5: Apple Switches & Interactive Controls Laboratory -->
+      <div class="glass-card switches-card draggable-card" id="card-switches" style="grid-area: switch;">
+        <div class="glass-card-header layer-parallax-3d" data-depth="25">
+          <div class="glass-title"><i class="fa-solid fa-toggle-on"></i> 切换按钮 Laboratory</div>
+          <div class="card-badge">iOS 18 / macOS</div>
+        </div>
+
+        <!-- 1. iOS Spring Toggle Switches Group -->
+        <div class="glass-subcard switch-section layer-parallax-3d" data-depth="15">
+          <div class="section-title"><i class="fa-solid fa-sliders"></i> iOS 弹簧润泽开关 (Fluid Toggles)</div>
+          
+          <div class="switch-row">
+            <div class="switch-info">
+              <span class="switch-label">原彩显示 (True Tone)</span>
+              <span class="switch-desc">根据环境光自动调节色温</span>
+            </div>
+            <label class="apple-switch">
+              <input type="checkbox" checked id="toggle-truetone">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-row">
+            <div class="switch-info">
+              <span class="switch-label">夜览模式 (Night Shift)</span>
+              <span class="switch-desc">日落后自动调整暖色调</span>
+            </div>
+            <label class="apple-switch">
+              <input type="checkbox" id="toggle-nightshift">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-row">
+            <div class="switch-info">
+              <span class="switch-label">ProMotion (120Hz 高刷新率)</span>
+              <span class="switch-desc">动态帧率自适应流畅渲染</span>
+            </div>
+            <label class="apple-switch">
+              <input type="checkbox" checked id="toggle-promotion">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 2. macOS Segmented Sliding Indicator -->
+        <div class="glass-subcard switch-section layer-parallax-3d" data-depth="20">
+          <div class="section-title"><i class="fa-solid fa-chart-pie"></i> macOS 分段选择器 (Sliding Segment)</div>
+          
+          <div class="segmented-control">
+            <div class="segment-indicator" id="segment-indicator"></div>
+            <button class="segment-btn active" data-index="0"><i class="fa-solid fa-desktop"></i> 自动</button>
+            <button class="segment-btn" data-index="1"><i class="fa-solid fa-sun"></i> 浅色</button>
+            <button class="segment-btn" data-index="2"><i class="fa-solid fa-moon"></i> 深色</button>
+          </div>
+        </div>
+
+        <!-- 3. VisionOS Crystal Radio Option Pills -->
+        <div class="glass-subcard switch-section layer-parallax-3d" data-depth="25">
+          <div class="section-title"><i class="fa-solid fa-gauge-high"></i> VisionOS 模式胶囊 (Radio Pills)</div>
+          
+          <div class="radio-pill-group">
+            <div class="radio-pill active" data-mode="perf">
+              <i class="fa-solid fa-bolt"></i> 性能模式
+            </div>
+            <div class="radio-pill" data-mode="bal">
+              <i class="fa-solid fa-scale-balanced"></i> 平衡模式
+            </div>
+            <div class="radio-pill" data-mode="eco">
+              <i class="fa-solid fa-leaf"></i> 省电模式
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Stepper Dial & Haptic Ripple Buttons -->
+        <div class="stepper-haptic-row layer-parallax-3d" data-depth="20">
+          <div class="glass-subcard stepper-card">
+            <span class="stepper-label">毛玻璃曲率:</span>
+            <div class="stepper-controls">
+              <button class="stepper-btn" id="stepper-minus"><i class="fa-solid fa-minus"></i></button>
+              <span class="stepper-val" id="stepper-val">28px</span>
+              <button class="stepper-btn" id="stepper-plus"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+
+          <button class="glass-haptic-btn" id="haptic-ripple-btn">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> 触发触感涟漪
+            <span class="ripple-wave"></span>
+          </button>
+        </div>
+
+        <div class="specular-glare"></div>
+      </div>
+
+      <!-- Glass Card 6: macOS 2-Level Nested System Settings Menu -->
+      <div class="glass-card draggable-card" id="card-settings" style="grid-area: settings;">
+        <div class="glass-card-header layer-parallax-3d" data-depth="25">
+          <div class="glass-title"><i class="fa-solid fa-list-check"></i> macOS 偏好设置</div>
+          <div class="card-badge">二级级联菜单</div>
+        </div>
+
+        <div class="nested-menu-container">
+          <!-- Level 1 Item 1 -->
+          <div class="menu-item-l1 open" data-menu="gen">
+            <div class="menu-header-l1">
+              <span class="menu-title"><i class="fa-solid fa-sliders"></i> 通用与空间外观</span>
+              <i class="fa-solid fa-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-sub-l2">
+              <div class="menu-item-l2 active"><i class="fa-solid fa-palette"></i> 极光主题方案 <span class="sub-badge">默认</span></div>
+              <div class="menu-item-l2"><i class="fa-solid fa-sun-plant-wilt"></i> 动态环境感应</div>
+              <div class="menu-item-l2"><i class="fa-solid fa-border-all"></i> 连贯曲率半径</div>
+            </div>
+          </div>
+
+          <!-- Level 1 Item 2 -->
+          <div class="menu-item-l1" data-menu="privacy">
+            <div class="menu-header-l1">
+              <span class="menu-title"><i class="fa-solid fa-shield-halved"></i> 物理切光与渲染</span>
+              <i class="fa-solid fa-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-sub-l2">
+              <div class="menu-item-l2"><i class="fa-solid fa-wand-magic-sparkles"></i> 双重发丝掠影</div>
+              <div class="menu-item-l2"><i class="fa-solid fa-compass"></i> 60FPS 视角倾斜</div>
+              <div class="menu-item-l2"><i class="fa-solid fa-cubes"></i> 3D 浮动层级</div>
+            </div>
+          </div>
+
+          <!-- Level 1 Item 3 -->
+          <div class="menu-item-l1" data-menu="audio">
+            <div class="menu-header-l1">
+              <span class="menu-title"><i class="fa-solid fa-volume-high"></i> 声音与沉浸触感</span>
+              <i class="fa-solid fa-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-sub-l2">
+              <div class="menu-item-l2"><i class="fa-solid fa-water"></i> 触感涟漪音效</div>
+              <div class="menu-item-l2"><i class="fa-solid fa-headphones"></i> AirPods 空间音频</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="specular-glare"></div>
+      </div>
+
+      <!-- Glass Card 7: VisionOS 3-Level Multi-Tier File Explorer Tree -->
+      <div class="glass-card draggable-card" id="card-tree" style="grid-area: tree;">
+        <div class="glass-card-header layer-parallax-3d" data-depth="25">
+          <div class="glass-title"><i class="fa-solid fa-folder-tree"></i> 空间项目树</div>
+          <div class="card-badge">三级级联菜单</div>
+        </div>
+
+        <div class="tree-menu-container">
+          <!-- Level 1 Node: Project Root -->
+          <div class="tree-node-l1 open">
+            <div class="tree-header-l1">
+              <i class="fa-solid fa-chevron-down tree-arrow"></i>
+              <i class="fa-solid fa-folder-open folder-icon"></i>
+              <span class="tree-label">LiquidGlass.xcodeproj</span>
+            </div>
+
+            <!-- Level 2 Sub-nodes -->
+            <div class="tree-sub-l2">
+              <!-- Level 2 Node A: Sources -->
+              <div class="tree-node-l2 open">
+                <div class="tree-header-l2">
+                  <i class="fa-solid fa-chevron-down tree-arrow"></i>
+                  <i class="fa-solid fa-folder-open folder-icon"></i>
+                  <span class="tree-label">Sources</span>
+                </div>
+
+                <!-- Level 3 Leaf Nodes -->
+                <div class="tree-sub-l3">
+                  <div class="tree-leaf-l3 active">
+                    <i class="fa-solid fa-file-code file-icon swift"></i>
+                    <span>GlassMaterialEngine.swift</span>
+                  </div>
+                  <div class="tree-leaf-l3">
+                    <i class="fa-solid fa-cube file-icon metal"></i>
+                    <span>SpecularPhysics.metal</span>
+                  </div>
+                  <div class="tree-leaf-l3">
+                    <i class="fa-solid fa-code file-icon cpp"></i>
+                    <span>BlurPipeline.cpp</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Level 2 Node B: Assets -->
+              <div class="tree-node-l2">
+                <div class="tree-header-l2">
+                  <i class="fa-solid fa-chevron-right tree-arrow"></i>
+                  <i class="fa-solid fa-folder folder-icon"></i>
+                  <span class="tree-label">Assets.xcassets</span>
+                </div>
+                <div class="tree-sub-l3" style="display: none;">
+                  <div class="tree-leaf-l3">
+                    <i class="fa-solid fa-file-image file-icon img"></i>
+                    <span>FrostedNoiseTexture.svg</span>
+                  </div>
+                  <div class="tree-leaf-l3">
+                    <i class="fa-solid fa-file-zipper file-icon json"></i>
+                    <span>iOS18TintPalettes.json</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Level 2 Node C: Configuration -->
+              <div class="tree-node-l2">
+                <div class="tree-header-l2">
+                  <i class="fa-solid fa-chevron-right tree-arrow"></i>
+                  <i class="fa-solid fa-folder folder-icon"></i>
+                  <span class="tree-label">Config</span>
+                </div>
+                <div class="tree-sub-l3" style="display: none;">
+                  <div class="tree-leaf-l3">
+                    <i class="fa-solid fa-gears file-icon config"></i>
+                    <span>SquircleCurve.plist</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="specular-glare"></div>
+      </div>
+
+      <!-- Glass Card 8: macOS Finder (Spatial Finder & File Preview) -->
+      <div class="glass-card finder-card draggable-card" id="card-finder" style="grid-area: finder;">
+        <div class="window-titlebar layer-parallax-3d" data-depth="25">
+          <div class="window-controls">
+            <span class="win-btn win-close"></span>
+            <span class="win-btn win-min"></span>
+            <span class="win-btn win-max"></span>
+          </div>
+          <div class="window-title"><i class="fa-solid fa-folder-closed"></i> 访达 — 项目空间</div>
+          <div class="finder-view-switcher">
+            <button class="finder-view-btn active"><i class="fa-solid fa-border-all"></i></button>
+            <button class="finder-view-btn"><i class="fa-solid fa-list"></i></button>
+            <button class="finder-view-btn"><i class="fa-solid fa-images"></i></button>
+          </div>
+        </div>
+
+        <div class="finder-body layer-parallax-3d" data-depth="15">
+          <div class="finder-sidebar">
+            <div class="finder-section-title">个人收藏</div>
+            <div class="finder-side-item active"><i class="fa-solid fa-desktop"></i> 桌面</div>
+            <div class="finder-side-item"><i class="fa-solid fa-folder"></i> 文稿</div>
+            <div class="finder-side-item"><i class="fa-solid fa-download"></i> 下载</div>
+            <div class="finder-side-item"><i class="fa-solid fa-cloud"></i> iCloud Drive</div>
+            <div class="finder-section-title" style="margin-top: 10px;">标签</div>
+            <div class="finder-side-item"><span class="tag-dot red"></span> 重要工程</div>
+            <div class="finder-side-item"><span class="tag-dot blue"></span> 渲染资源</div>
+          </div>
+
+          <div class="finder-grid">
+            <div class="finder-file-item active">
+              <div class="file-icon-box metal"><i class="fa-solid fa-cube"></i></div>
+              <span class="file-name">GlassShader.metal</span>
+            </div>
+            <div class="finder-file-item">
+              <div class="file-icon-box video"><i class="fa-solid fa-film"></i></div>
+              <span class="file-name">WWDC24_Keynote.mov</span>
+            </div>
+            <div class="finder-file-item">
+              <div class="file-icon-box img"><i class="fa-solid fa-image"></i></div>
+              <span class="file-name">Sequoia_4K.heic</span>
+            </div>
+            <div class="finder-file-item">
+              <div class="file-icon-box code"><i class="fa-solid fa-code"></i></div>
+              <span class="file-name">LiquidApp.swift</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="finder-statusbar">
+          <span>1 个项目选中，可用 482.5 GB / 1 TB</span>
+        </div>
+
+        <div class="specular-glare"></div>
+      </div>
+
+      <!-- Glass Card 9: macOS Safari (Spatial Browser & Dynamic Tabs) -->
+      <div class="glass-card safari-card draggable-card" id="card-safari" style="grid-area: safari;">
+        <div class="window-titlebar layer-parallax-3d" data-depth="25">
+          <div class="window-controls">
+            <span class="win-btn win-close"></span>
+            <span class="win-btn win-min"></span>
+            <span class="win-btn win-max"></span>
+          </div>
+
+          <!-- Safari Address Bar -->
+          <div class="safari-address-bar">
+            <i class="fa-solid fa-lock lock-icon"></i>
+            <span class="url-text">apple.com/visionos/liquid-glass</span>
+            <i class="fa-solid fa-rotate-right refresh-icon"></i>
+          </div>
+
+          <div class="safari-nav-btns">
+            <button class="win-icon-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="win-icon-btn"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Safari Tab Bar -->
+        <div class="safari-tab-bar layer-parallax-3d" data-depth="20">
+          <div class="safari-tab active">
+            <i class="fa-brands fa-apple"></i>
+            <span>Apple VisionOS 空间玻璃</span>
+            <i class="fa-solid fa-xmark tab-close"></i>
+          </div>
+          <div class="safari-tab">
+            <i class="fa-solid fa-globe"></i>
+            <span>Developer Docs</span>
+            <i class="fa-solid fa-xmark tab-close"></i>
+          </div>
+          <button class="add-tab-btn"><i class="fa-solid fa-plus"></i></button>
+        </div>
+
+        <!-- Web Content Canvas -->
+        <div class="safari-web-content layer-parallax-3d" data-depth="15">
+          <div class="hero-web-banner">
+            <div class="web-hero-title">visionOS 2.0 Spatial Material</div>
+            <p class="web-hero-desc">体验前所未有的光影变幻与双重折射透光技术</p>
+            <button class="web-cta-btn"><i class="fa-solid fa-play"></i> 立即开始交互演示</button>
+          </div>
+        </div>
+
+        <div class="specular-glare"></div>
+      </div>
+
+      <!-- Glass Card 10: macOS Terminal (Liquid Terminal Console) -->
+      <div class="glass-card terminal-card draggable-card" id="card-terminal" style="grid-area: terminal;">
+        <div class="window-titlebar layer-parallax-3d" data-depth="25">
+          <div class="window-controls">
+            <span class="win-btn win-close"></span>
+            <span class="win-btn win-min"></span>
+            <span class="win-btn win-max"></span>
+          </div>
+          <div class="window-title"><i class="fa-solid fa-terminal"></i> zsh — agy-cli — 80×24</div>
+        </div>
+
+        <div class="terminal-body layer-parallax-3d" data-depth="15">
+          <div class="terminal-line"><span class="term-prompt">user@macbook-pro ~ %</span> <span class="term-cmd">npx agy build --glass-specular</span></div>
+          <div class="terminal-line term-success">[SUCCESS] 7 Apple Glass components built in 14ms.</div>
+          <div class="terminal-line term-info">ℹ 3D Parallax: Enabled | Specular Hairline: 0.65</div>
+          <div class="terminal-line term-line-current"><span class="term-prompt">user@macbook-pro ~ %</span> <span class="term-cursor"></span></div>
+          <div class="terminal-output-container" id="terminal-output"></div>
+        </div>
+
+        <div class="terminal-action-bar">
+          <button class="term-action-btn" id="btn-term-build"><i class="fa-solid fa-play"></i> agy build</button>
+          <button class="term-action-btn" id="btn-term-test"><i class="fa-solid fa-vial"></i> agy test</button>
+          <button class="term-action-btn" id="btn-term-clear"><i class="fa-solid fa-trash-can"></i> clear</button>
+        </div>
+
+        <div class="specular-glare"></div>
+      </div>
+
+      <!-- Glass Card 11: macOS Pro App 3-Level Preferences Inspector -->
+      <div class="glass-card draggable-card" id="card-app-settings" style="grid-area: appsettings;">
+        <div class="glass-card-header layer-parallax-3d" data-depth="25">
+          <div class="glass-title"><i class="fa-solid fa-sliders"></i> macOS App 偏好设置</div>
+          <div class="card-badge">三级级联</div>
+        </div>
+
+        <!-- Expansion Mode Selector: Downward vs Rightward Flyout -->
+        <div class="expand-mode-bar">
+          <span class="mode-label">展开方向:</span>
+          <button class="expand-mode-btn active" id="btn-mode-down"><i class="fa-solid fa-arrows-up-to-line"></i> 向下折叠</button>
+          <button class="expand-mode-btn" id="btn-mode-right"><i class="fa-solid fa-arrow-right-from-bracket"></i> 向右展开</button>
+        </div>
+
+        <div class="app-settings-container">
+          <!-- Level 1 Category 1: Rendering Engine -->
+          <div class="app-setting-l1 open">
+            <div class="app-setting-header-l1">
+              <i class="fa-solid fa-chevron-down app-setting-arrow"></i>
+              <span class="l1-title"><i class="fa-solid fa-wand-magic-sparkles"></i> 图像与光影渲染</span>
+            </div>
+
+            <!-- Level 2 Sub-categories -->
+            <div class="app-setting-sub-l2">
+              
+              <!-- Level 2 Node A: Glass Physics -->
+              <div class="app-setting-l2 open">
+                <div class="app-setting-header-l2">
+                  <i class="fa-solid fa-chevron-down app-setting-arrow"></i>
+                  <span class="l2-title"><i class="fa-solid fa-gem"></i> 毛玻璃物理折射</span>
+                </div>
+
+                <!-- Level 3 Fine-tuning Controls -->
+                <div class="app-setting-sub-l3">
+                  <!-- Level 3 Control 1: Range Slider -->
+                  <div class="app-setting-l3-control">
+                    <div class="l3-control-header">
+                      <span class="l3-label">折射率 (IOR):</span>
+                      <span class="l3-val" id="val-ior-display">1.48</span>
+                    </div>
+                    <input type="range" class="glass-mini-slider" id="input-ior" min="100" max="250" value="148">
+                  </div>
+
+                  <!-- Level 3 Control 2: Toggle Switch -->
+                  <div class="app-setting-l3-control">
+                    <div class="l3-control-header">
+                      <span class="l3-label">焦散边缘闪烁 (Caustics):</span>
+                      <label class="apple-switch mini">
+                        <input type="checkbox" checked id="toggle-caustics">
+                        <span class="switch-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Level 3 Control 3: Preset Selector Pill -->
+                  <div class="app-setting-l3-control">
+                    <span class="l3-label">折射材质:</span>
+                    <div class="l3-pill-group">
+                      <button class="l3-pill active" data-mat="crystal">水晶</button>
+                      <button class="l3-pill" data-mat="acrylic">压克力</button>
+                      <button class="l3-pill" data-mat="frosted">磨砂</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Level 2 Node B: Specular Hairline -->
+              <div class="app-setting-l2">
+                <div class="app-setting-header-l2">
+                  <i class="fa-solid fa-chevron-right app-setting-arrow"></i>
+                  <span class="l2-title"><i class="fa-solid fa-sun"></i> 边缘高光掠影</span>
+                </div>
+                <div class="app-setting-sub-l3" style="display: none;">
+                  <div class="app-setting-l3-control">
+                    <div class="l3-control-header">
+                      <span class="l3-label">高光掠影强度:</span>
+                      <span class="l3-val">85%</span>
+                    </div>
+                    <input type="range" class="glass-mini-slider" min="0" max="100" value="85">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Level 1 Category 2: Audio & Spatial Sound -->
+          <div class="app-setting-l1">
+            <div class="app-setting-header-l1">
+              <i class="fa-solid fa-chevron-right app-setting-arrow"></i>
+              <span class="l1-title"><i class="fa-solid fa-headphones"></i> 音频与空间声场</span>
+            </div>
+            <div class="app-setting-sub-l2" style="display: none;">
+              <div class="app-setting-l2">
+                <div class="app-setting-header-l2">
+                  <i class="fa-solid fa-chevron-right app-setting-arrow"></i>
+                  <span class="l2-title"><i class="fa-solid fa-wave-square"></i> AirPods 空间音频</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Level 1 Category 3: Metal Acceleration -->
+          <div class="app-setting-l1">
+            <div class="app-setting-header-l1">
+              <i class="fa-solid fa-chevron-right app-setting-arrow"></i>
+              <span class="l1-title"><i class="fa-solid fa-bolt"></i> Metal 3 硬件加速</span>
+            </div>
+            <div class="app-setting-sub-l2" style="display: none;">
+              <div class="app-setting-l2">
+                <div class="app-setting-header-l2">
+                  <i class="fa-solid fa-chevron-right app-setting-arrow"></i>
+                  <span class="l2-title"><i class="fa-solid fa-microchip"></i> 实时光线追踪</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="specular-glare"></div>
+      </div>
+
+      <!-- Glass Card 12: macOS Liquid Spring Collapse Window -->
+      <div class="glass-card draggable-card" id="card-collapse" style="grid-area: collapse;">
+        <div class="glass-card-header layer-parallax-3d" data-depth="25">
+          <div class="glass-title">
+            <i class="fa-solid fa-compress"></i> 
+            <span class="collapse-card-title">空间流体收放面板</span>
+          </div>
+          
+          <!-- Hover-Revealed Magic Apple Spring Collapse Button -->
+          <button class="magic-collapse-btn" id="btn-magic-collapse" title="点击丝滑折叠/展开面板">
+            <i class="fa-solid fa-down-left-and-up-right-to-center collapse-icon"></i>
+          </button>
+        </div>
+
+        <div class="collapse-card-body layer-parallax-3d" data-depth="15">
+          <!-- Multi-Preset Motion Switcher (6 Ultra-Fluid Apple Motion Effects) -->
+          <div class="collapse-motion-switcher">
+            <span class="motion-label"><i class="fa-solid fa-wand-magic-sparkles"></i> 按钮中心感应动效 (6种预设):</span>
+            <div class="motion-pill-group">
+              <button class="motion-pill active" data-motion="spring"><i class="fa-solid fa-gem"></i> 极光琉璃弹簧</button>
+              <button class="motion-pill" data-motion="morph"><i class="fa-solid fa-water"></i> 空间流体形变</button>
+              <button class="motion-pill" data-motion="whirl"><i class="fa-solid fa-rotate"></i> 极光星云漩涡</button>
+              <button class="motion-pill" data-motion="slingshot"><i class="fa-solid fa-bullseye"></i> 胶囊弹弓拉伸</button>
+              <button class="motion-pill" data-motion="quantum"><i class="fa-solid fa-cubes"></i> 空间维度折叠</button>
+              <button class="motion-pill" data-motion="pulse"><i class="fa-solid fa-bolt"></i> 极光脉冲坍缩</button>
+            </div>
+          </div>
+
+          <div class="collapse-info-box">
+            <div class="info-status-row">
+              <span class="status-indicator live"></span>
+              <span class="status-label">Apple Dynamic Spring Physics</span>
+            </div>
+            <p class="collapse-desc">
+              将鼠标置于卡片顶部右上角，<strong>隐形感应弹簧折叠按键</strong> 将随光标悬停显现。点击后整张卡片将<strong>向右上角按钮方向收缩为一颗纯粹的圆球浮动按钮</strong>。
+            </p>
+          </div>
+
+          <div class="glass-subcard collapse-demo-widget">
+            <div class="widget-row">
+              <span class="w-title"><i class="fa-solid fa-bolt"></i> 弹性渲染帧率</span>
+              <span class="w-val">120 FPS</span>
+            </div>
+            <div class="glass-slider-track horizontal">
+              <div class="glass-slider-fill-horiz" style="width: 88%;"></div>
+            </div>
+          </div>
+
+          <div class="glass-subcard collapse-demo-widget">
+            <div class="widget-row">
+              <span class="w-title"><i class="fa-solid fa-water"></i> 空间折射流体响应</span>
+              <span class="w-val">Active</span>
+            </div>
+            <div class="fluid-pulse-bar">
+              <span class="f-bar b1"></span>
+              <span class="f-bar b2"></span>
+              <span class="f-bar b3"></span>
+              <span class="f-bar b4"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specular-glare"></div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Real-time Glass Parameter Customizer Inspector -->
+    <footer class="customizer-bar-glass">
+      <div class="customizer-group">
+        <label><i class="fa-solid fa-droplet"></i> 背景模糊 (Blur): <span id="val-blur">32px</span></label>
+        <input type="range" id="input-blur" min="0" max="60" value="32">
+      </div>
+
+      <div class="customizer-group">
+        <label><i class="fa-solid fa-palette"></i> 饱和度 (Saturate): <span id="val-saturate">190%</span></label>
+        <input type="range" id="input-saturate" min="100" max="300" value="190">
+      </div>
+
+      <div class="customizer-group">
+        <label><i class="fa-solid fa-ghost"></i> 玻璃透明度: <span id="val-opacity">18%</span></label>
+        <input type="range" id="input-opacity" min="0" max="60" value="18">
+      </div>
+
+      <div class="customizer-group">
+        <label><i class="fa-solid fa-sun"></i> 边缘发丝高光: <span id="val-border">0.65</span></label>
+        <input type="range" id="input-border" min="0" max="100" value="65">
+      </div>
+
+      <!-- iOS 18 Glass Tint Color Selector -->
+      <div class="customizer-group tint-group">
+        <label><i class="fa-solid fa-eye-dropper"></i> iOS 18 玻璃色调:</label>
+        <div class="tint-picker">
+          <span class="tint-swatch active" data-tint="clear" style="background: rgba(255,255,255,0.4);" title="纯净透白"></span>
+          <span class="tint-swatch" data-tint="sapphire" style="background: rgba(0, 113, 227, 0.7);" title="宝石蓝"></span>
+          <span class="tint-swatch" data-tint="emerald" style="background: rgba(52, 199, 89, 0.7);" title="翡翠绿"></span>
+          <span class="tint-swatch" data-tint="amethyst" style="background: rgba(175, 82, 222, 0.7);" title="紫罗兰"></span>
+          <span class="tint-swatch" data-tint="rose" style="background: rgba(255, 45, 85, 0.7);" title="玫瑰金"></span>
+        </div>
+      </div>
+
+      <div class="customizer-switches">
+        <button class="switch-toggle active" id="toggle-parallax">
+          <i class="fa-solid fa-cubes"></i> 3D 视差
+        </button>
+        <button class="switch-toggle active" id="toggle-specular">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> 边缘光泽
+        </button>
+        <button class="switch-toggle active" id="toggle-tilt">
+          <i class="fa-solid fa-compass"></i> 3D 倾斜
+        </button>
+        <button class="switch-toggle" id="reset-params">
+          <i class="fa-solid fa-rotate-left"></i> 重置
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- macOS Frosted Glass Context Menu -->
+  <div class="glass-context-menu" id="glass-context-menu">
+    <div class="menu-item" id="ctx-pulse"><i class="fa-solid fa-bolt"></i> 触发边框发丝光泽 <span class="kbd">Space</span></div>
+    <div class="menu-divider"></div>
+    <div class="menu-item" id="ctx-reset-pos"><i class="fa-solid fa-arrows-to-dot"></i> 重置卡片重叠位置 <span class="kbd">⌘R</span></div>
+    <div class="menu-item" id="ctx-copy"><i class="fa-regular fa-copy"></i> 复制玻璃 CSS 代码 <span class="kbd">⌘C</span></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="glass-toast" id="toast">
+    <i class="fa-solid fa-check-circle"></i>
+    <span id="toast-text">消息提示</span>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
