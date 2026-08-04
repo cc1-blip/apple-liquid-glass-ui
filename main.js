@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const onStart = (e) => {
-      if (e.target.closest('button') || e.target.closest('input') || e.target.closest('.glass-slider-track') || e.target.closest('.toggle-row') || e.target.closest('.menu-header-l1') || e.target.closest('.menu-item-l2') || e.target.closest('.tree-header-l1') || e.target.closest('.tree-header-l2') || e.target.closest('.tree-leaf-l3') || e.target.closest('.app-setting-header-l1') || e.target.closest('.app-setting-header-l2') || e.target.closest('.expand-mode-btn') || e.target.closest('.l3-pill') || e.target.closest('#btn-magic-collapse') || e.target.closest('.motion-pill') || e.target.closest('#btn-sphere-trigger') || e.target.closest('.canvas-control-hud')) {
+      if (e.target.closest('button, input, select, textarea, a, label, .glass-btn, .btn-icon, .tint-swatch, .preset-btn, .switch-toggle, .segmented-item, .tab-btn, .stepper-btn, .haptic-ripple-btn, .glass-slider-track, .toggle-row, .menu-header-l1, .menu-item-l2, .tree-header-l1, .tree-header-l2, .tree-leaf-l3, .app-setting-header-l1, .app-setting-header-l2, .expand-mode-btn, .l3-pill, .motion-pill, .magic-collapse-btn, #btn-magic-collapse, #btn-sphere-trigger, .collapsed-dock-icon, .hud-btn, .resize-handle')) {
         return;
       }
 
@@ -1368,7 +1368,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 3. Canvas Background Panning (Mouse Drag / Touch Drag on Empty Background)
   document.addEventListener('mousedown', (e) => {
-    if (e.target.closest('button, input, a, label, footer, .glass-card, .navbar-glass, .customizer-bar-glass, .customizer-group, .customizer-switches, .canvas-control-hud, .top-control-bar, .settings-toolbar, .glass-subcard, .setting-item, .glass-slider-track, .glass-btn, .tint-swatch, .preset-btn, .icon-btn, .switch-toggle')) {
+    if (e.target.closest('button, input, select, textarea, a, label, footer, .glass-card, .navbar-glass, .customizer-bar-glass, .customizer-group, .customizer-switches, .collapsed-dock-icon, .btn-collapse-dock, .canvas-control-hud, .top-control-bar, .settings-toolbar, .glass-subcard, .setting-item, .glass-slider-track, .glass-btn, .tint-swatch, .preset-btn, .icon-btn, .switch-toggle, .segmented-item, .tab-btn, .stepper-btn')) {
       return;
     }
     isCanvasPanning = true;
@@ -1403,7 +1403,7 @@ document.addEventListener('DOMContentLoaded', () => {
       );
       initialScale = canvasScale;
     } else if (e.touches.length === 1) {
-      if (e.target.closest('button, input, a, label, footer, .glass-card, .navbar-glass, .customizer-bar-glass, .customizer-group, .customizer-switches, .canvas-control-hud, .top-control-bar, .settings-toolbar, .glass-subcard, .setting-item, .glass-slider-track, .glass-btn, .tint-swatch, .preset-btn, .icon-btn, .switch-toggle')) {
+      if (e.target.closest('button, input, select, textarea, a, label, footer, .glass-card, .navbar-glass, .customizer-bar-glass, .customizer-group, .customizer-switches, .collapsed-dock-icon, .btn-collapse-dock, .canvas-control-hud, .top-control-bar, .settings-toolbar, .glass-subcard, .setting-item, .glass-slider-track, .glass-btn, .tint-swatch, .preset-btn, .icon-btn, .switch-toggle, .segmented-item, .tab-btn, .stepper-btn')) {
         return;
       }
       isCanvasPanning = true;
