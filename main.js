@@ -266,8 +266,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const workspaceRect = workspace.getBoundingClientRect();
       const cardRect = card.getBoundingClientRect();
 
-      cardStartLeft = (cardRect.left - workspaceRect.left) / scale;
-      cardStartTop = (cardRect.top - workspaceRect.top) / scale;
+      // Use offsetWidth and offsetHeight (true un-tilted layout dimensions)
+      cardStartW = card.offsetWidth;
+      cardStartH = card.offsetHeight;
+
+      if (card.style.position === 'absolute') {
+        cardStartLeft = parseFloat(card.style.left) || 0;
+        cardStartTop = parseFloat(card.style.top) || 0;
+      } else {
+        cardStartLeft = (cardRect.left - workspaceRect.left) / scale;
+        cardStartTop = (cardRect.top - workspaceRect.top) / scale;
+      }
 
       dragStartX = clientX;
       dragStartY = clientY;
@@ -277,15 +286,13 @@ document.addEventListener('DOMContentLoaded', () => {
         card.style.position = 'absolute';
         card.style.left = `${cardStartLeft}px`;
         card.style.top = `${cardStartTop}px`;
-        card.style.width = `${cardRect.width / scale}px`;
-        card.style.height = `${cardRect.height / scale}px`;
+        card.style.width = `${cardStartW}px`;
+        card.style.height = `${cardStartH}px`;
 
         edgeResizeCard = card;
         edgeDirection = dir;
         edgeStartX = clientX;
         edgeStartY = clientY;
-        edgeStartW = cardRect.width / scale;
-        edgeStartH = cardRect.height / scale;
         edgeStartLeft = cardStartLeft;
         edgeStartTop = cardStartTop;
 
@@ -376,15 +383,23 @@ document.addEventListener('DOMContentLoaded', () => {
         const workspaceRect = workspace.getBoundingClientRect();
         const cardRect = activeCard.getBoundingClientRect();
 
-        cardStartLeft = (cardRect.left - workspaceRect.left) / scale;
-        cardStartTop = (cardRect.top - workspaceRect.top) / scale;
+        cardStartW = activeCard.offsetWidth;
+        cardStartH = activeCard.offsetHeight;
+
+        if (activeCard.style.position === 'absolute') {
+          cardStartLeft = parseFloat(activeCard.style.left) || 0;
+          cardStartTop = parseFloat(activeCard.style.top) || 0;
+        } else {
+          cardStartLeft = (cardRect.left - workspaceRect.left) / scale;
+          cardStartTop = (cardRect.top - workspaceRect.top) / scale;
+        }
 
         activeCard.style.gridArea = 'auto';
         activeCard.style.position = 'absolute';
         activeCard.style.left = `${cardStartLeft}px`;
         activeCard.style.top = `${cardStartTop}px`;
-        activeCard.style.width = `${cardRect.width / scale}px`;
-        activeCard.style.height = `${cardRect.height / scale}px`;
+        activeCard.style.width = `${cardStartW}px`;
+        activeCard.style.height = `${cardStartH}px`;
 
         const state = cardStates.get(activeCard);
         if (state) {
@@ -1310,7 +1325,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 3. Canvas Background Panning (Mouse Drag / Touch Drag on Empty Background)
   document.addEventListener('mousedown', (e) => {
-    if (e.target.closest('.glass-card') || e.target.closest('.navbar-glass') || e.target.closest('.canvas-control-hud') || e.target.closest('.top-control-bar')) {
+    if (e.target.closest('button, input, a, .glass-card, .navbar-glass, .canvas-control-hud, .top-control-bar, .settings-toolbar, .glass-subcard, .setting-item, .glass-slider-track, .glass-btn, .tint-swatch, .preset-btn, .icon-btn')) {
       return;
     }
     isCanvasPanning = true;
@@ -1345,7 +1360,7 @@ document.addEventListener('DOMContentLoaded', () => {
       );
       initialScale = canvasScale;
     } else if (e.touches.length === 1) {
-      if (e.target.closest('.glass-card') || e.target.closest('.navbar-glass') || e.target.closest('.canvas-control-hud') || e.target.closest('.top-control-bar')) {
+      if (e.target.closest('button, input, a, .glass-card, .navbar-glass, .canvas-control-hud, .top-control-bar, .settings-toolbar, .glass-subcard, .setting-item, .glass-slider-track, .glass-btn, .tint-swatch, .preset-btn, .icon-btn')) {
         return;
       }
       isCanvasPanning = true;
