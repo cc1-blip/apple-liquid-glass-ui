@@ -778,11 +778,18 @@
     </main>
 
     <!-- Bottom Real-time Glass Parameter Customizer Inspector -->
-    <footer class="customizer-bar-glass">
-      <div class="customizer-group">
-        <label><i class="fa-solid fa-droplet"></i> 背景模糊 (Blur): <span id="val-blur">32px</span></label>
-        <input type="range" id="input-blur" min="0" max="60" value="32">
+    <footer class="customizer-bar-glass" id="customizer-footer">
+      <div class="mobile-footer-toggle" id="mobile-footer-toggle">
+        <span class="m-toggle-title"><i class="fa-solid fa-sliders"></i> 极光控制台面板</span>
+        <span class="m-toggle-hint">点击展开 / 收起</span>
+        <i class="fa-solid fa-chevron-up toggle-chevron" id="footer-chevron"></i>
       </div>
+
+      <div class="customizer-body-wrapper" id="customizer-body-wrapper">
+        <div class="customizer-group">
+          <label><i class="fa-solid fa-droplet"></i> 背景模糊 (Blur): <span id="val-blur">32px</span></label>
+          <input type="range" id="input-blur" min="0" max="60" value="32">
+        </div>
 
       <div class="customizer-group">
         <label><i class="fa-solid fa-palette"></i> 饱和度 (Saturate): <span id="val-saturate">190%</span></label>
@@ -832,6 +839,7 @@
         <button class="switch-toggle" id="reset-params">
           <i class="fa-solid fa-rotate-left"></i> 重置参数
         </button>
+      </div>
       </div>
     </footer>
 

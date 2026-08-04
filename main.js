@@ -1329,8 +1329,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Mobile Footer Collapsible Dock Listener
+  const customizerFooter = document.getElementById('customizer-footer');
+  const mobileFooterToggle = document.getElementById('mobile-footer-toggle');
+
+  if (mobileFooterToggle && customizerFooter) {
+    if (window.innerWidth <= 768) {
+      customizerFooter.classList.add('is-mobile-collapsed');
+    }
+
+    mobileFooterToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      customizerFooter.classList.toggle('is-mobile-collapsed');
+      const isCollapsed = customizerFooter.classList.contains('is-mobile-collapsed');
+      showToast(isCollapsed ? '控制台面板已收起折叠' : '控制台面板已展开');
+    });
+  }
+
   // Stop propagation on customizer inputs so range slider dragging never triggers canvas panning
-  document.querySelectorAll('input[type="range"], .customizer-bar-glass, .customizer-group, .customizer-switches').forEach(el => {
+  document.querySelectorAll('input[type="range"], .customizer-bar-glass, .customizer-group, .customizer-switches, .mobile-footer-toggle').forEach(el => {
     el.addEventListener('mousedown', (e) => e.stopPropagation());
     el.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
   });
