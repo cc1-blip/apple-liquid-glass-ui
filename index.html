@@ -779,10 +779,15 @@
 
     <!-- Bottom Real-time Glass Parameter Customizer Inspector -->
     <footer class="customizer-bar-glass" id="customizer-footer">
-      <!-- Fixed 44px Frosted Glass Sphere Icon when Collapsed -->
+      <!-- Fixed 54px Frosted Glass Sphere Icon when Collapsed -->
       <div class="collapsed-dock-icon" id="collapsed-dock-icon" title="点击展开极光控制台">
         <i class="fa-solid fa-sliders"></i>
       </div>
+
+      <!-- Absolute Geometrically Centered Collapse Handle Button when Expanded -->
+      <button class="switch-toggle icon-btn-center" id="btn-toggle-dock" title="收起控制面板">
+        <i class="fa-solid fa-chevron-down" id="dock-btn-icon"></i>
+      </button>
 
       <div class="customizer-body-wrapper" id="customizer-body-wrapper">
         <div class="customizer-group">
@@ -826,11 +831,6 @@
           </button>
           <button class="switch-toggle active" id="toggle-tilt">
             <i class="fa-solid fa-compass"></i> 3D 倾斜
-          </button>
-
-          <!-- Center Icon-Only Collapse Button -->
-          <button class="switch-toggle icon-btn-center" id="btn-toggle-dock" title="收起/展开控制面板">
-            <i class="fa-solid fa-chevron-down" id="dock-btn-icon"></i>
           </button>
 
           <div class="canvas-zoom-inline">

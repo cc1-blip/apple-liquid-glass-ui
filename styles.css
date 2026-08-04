@@ -978,26 +978,39 @@ body {
   gap: 6px;
 }
 
-/* Center Icon-Only Collapse Button Spec */
+/* 100% Geometrically Centered Top Handle Collapse Button Spec */
 .icon-btn-center {
-  width: 36px !important;
-  height: 36px !important;
+  position: absolute !important;
+  top: -18px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 38px !important;
+  height: 38px !important;
   padding: 0 !important;
   border-radius: 50% !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  background: rgba(0, 113, 227, 0.45) !important;
-  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  background: rgba(0, 113, 227, 0.75) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.6) !important;
   color: #fff !important;
-  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3) !important;
-  transition: all 0.25s ease !important;
-  margin: 0 auto;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.6) !important;
+  z-index: 1005 !important;
+  transition: transform 0.3s var(--spring-ease), background 0.3s ease !important;
+  cursor: pointer !important;
 }
 
 .icon-btn-center:hover {
-  background: rgba(0, 113, 227, 0.85) !important;
-  transform: scale(1.15) !important;
+  background: rgba(0, 113, 227, 1) !important;
+  transform: translateX(-50%) scale(1.15) !important;
+  box-shadow: 0 12px 25px rgba(0, 113, 227, 0.6) !important;
+}
+
+.customizer-bar-glass.is-collapsed .icon-btn-center,
+.customizer-bar-glass.is-mobile-collapsed .icon-btn-center {
+  display: none !important;
 }
 
 /* Collapsed Floating Sphere Icon Spec */
