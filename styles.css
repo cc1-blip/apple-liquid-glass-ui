@@ -978,7 +978,7 @@ body {
   gap: 6px;
 }
 
-/* Center Icon-Only Collapse Button */
+/* Center Icon-Only Collapse Button Spec */
 .icon-btn-center {
   width: 36px !important;
   height: 36px !important;
@@ -987,16 +987,17 @@ body {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  background: rgba(0, 113, 227, 0.4) !important;
+  background: rgba(0, 113, 227, 0.45) !important;
   border: 1px solid rgba(255, 255, 255, 0.4) !important;
   color: #fff !important;
   box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3) !important;
   transition: all 0.25s ease !important;
+  margin: 0 auto;
 }
 
 .icon-btn-center:hover {
-  background: rgba(0, 113, 227, 0.8) !important;
-  transform: scale(1.1) !important;
+  background: rgba(0, 113, 227, 0.85) !important;
+  transform: scale(1.15) !important;
 }
 
 /* Collapsed Floating Sphere Icon Spec */
@@ -1007,25 +1008,39 @@ body {
   width: 100%;
   height: 100%;
   color: #fff;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   cursor: pointer;
 }
 
+/* 100% Geometrically Centered Floating Glass Bar (Fixed at all times for fluid morphing) */
 .customizer-bar-glass {
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: calc(100vw - 48px) !important;
+  max-width: 1200px !important;
+  height: auto !important;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 10px 24px;
+  padding: 12px 24px;
   background: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  border-radius: 20px;
+  border-radius: 22px;
   border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-inset-light), 0 10px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--glass-inset-light), 0 15px 40px rgba(0, 0, 0, 0.4);
   flex-shrink: 0;
-  position: relative;
-  z-index: 1000;
-  transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 9999 !important;
+  box-sizing: border-box !important;
+  transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+              height 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-radius 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+              padding 0.35s ease,
+              background 0.35s ease,
+              box-shadow 0.35s ease !important;
+  will-change: width, height, border-radius;
 }
 
 .customizer-body-wrapper {
@@ -1037,40 +1052,37 @@ body {
   flex-wrap: wrap;
 }
 
-/* Fixed 52px Bottom-Centered Frosted Crystal Glass Morphing Sphere (Card UI Spec) */
+/* 100% Geometrically Centered Frosted Crystal Glass Morphing Sphere (Card UI Spec) */
 .customizer-bar-glass.is-collapsed,
 .customizer-bar-glass.is-mobile-collapsed {
   position: fixed !important;
-  bottom: 24px !important;
+  bottom: 20px !important;
   left: 50% !important;
-  right: auto !important;
-  top: auto !important;
   transform: translateX(-50%) !important;
-  width: 52px !important;
-  height: 52px !important;
-  border-radius: 26px !important;
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 27px !important;
   padding: 0 !important;
   margin: 0 !important;
   background: var(--glass-bg) !important;
-  background-image: radial-gradient(at 0% 0%, rgba(255, 255, 255, 0.15) 0px, transparent 50%),
+  background-image: radial-gradient(at 0% 0%, rgba(255, 255, 255, 0.18) 0px, transparent 50%),
                     url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E") !important;
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) contrast(105%) !important;
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) contrast(105%) !important;
-  border: 1px solid var(--glass-border) !important;
-  box-shadow: var(--glass-inset-light), 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 113, 227, 0.3) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow: var(--glass-inset-light), 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 113, 227, 0.4) !important;
   cursor: pointer !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   z-index: 9999 !important;
-  transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
 
 .customizer-bar-glass.is-collapsed:hover,
 .customizer-bar-glass.is-mobile-collapsed:hover {
   transform: translateX(-50%) scale(1.15) !important;
-  border-color: rgba(255, 255, 255, 0.8) !important;
-  box-shadow: var(--glass-inset-light), 0 25px 60px rgba(0, 113, 227, 0.6) !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: var(--glass-inset-light), 0 25px 60px rgba(0, 113, 227, 0.7) !important;
 }
 
 .customizer-bar-glass.is-collapsed .collapsed-dock-icon,
