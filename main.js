@@ -1329,37 +1329,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Universal Bottom Customizer Dock Collapsible Listener (Desktop & Mobile)
+  // Universal Bottom Customizer Dock Collapsible Listener (Fixed Sphere Morphing)
   const customizerFooter = document.getElementById('customizer-footer');
-  const mobileFooterToggle = document.getElementById('mobile-footer-toggle');
+  const collapsedDockIcon = document.getElementById('collapsed-dock-icon');
   const btnToggleDock = document.getElementById('btn-toggle-dock');
-  const dockBtnIcon = document.getElementById('dock-btn-icon');
-  const dockBtnText = document.getElementById('dock-btn-text');
 
   function toggleFooterDock(e) {
     if (e) e.stopPropagation();
     if (!customizerFooter) return;
 
-    customizerFooter.classList.toggle('is-collapsed');
-    customizerFooter.classList.toggle('is-mobile-collapsed');
-
-    const isCollapsed = customizerFooter.classList.contains('is-collapsed');
-    if (dockBtnIcon) dockBtnIcon.className = isCollapsed ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
-    if (dockBtnText) dockBtnText.textContent = isCollapsed ? '展开控制栏' : '收起控制栏';
-
-    showToast(isCollapsed ? '极光控制台已折叠收起' : '极光控制台已展开');
+    const willCollapse = !customizerFooter.classList.contains('is-collapsed');
+    if (willCollapse) {
+      customizerFooter.classList.add('is-collapsed');
+      customizerFooter.classList.add('is-mobile-collapsed');
+      showToast('极光控制台已收起至右下角');
+    } else {
+      customizerFooter.classList.remove('is-collapsed');
+      customizerFooter.classList.remove('is-mobile-collapsed');
+      showToast('极光控制台已展开');
+    }
   }
 
-  if (mobileFooterToggle) mobileFooterToggle.addEventListener('click', toggleFooterDock);
+  if (collapsedDockIcon) collapsedDockIcon.addEventListener('click', toggleFooterDock);
   if (btnToggleDock) btnToggleDock.addEventListener('click', toggleFooterDock);
-
-  if (customizerFooter && window.innerWidth <= 768) {
-    customizerFooter.classList.add('is-collapsed');
-    customizerFooter.classList.add('is-mobile-collapsed');
+  if (customizerFooter) {
+    customizerFooter.addEventListener('click', (e) => {
+      if (customizerFooter.classList.contains('is-collapsed')) {
+        toggleFooterDock(e);
+      }
+    });
   }
 
   // Stop propagation on customizer inputs so range slider dragging never triggers canvas panning
-  document.querySelectorAll('input[type="range"], .customizer-bar-glass, .customizer-group, .customizer-switches, .mobile-footer-toggle, .btn-collapse-dock').forEach(el => {
+  document.querySelectorAll('input[type="range"], .customizer-bar-glass, .customizer-group, .customizer-switches, .collapsed-dock-icon, .btn-collapse-dock').forEach(el => {
     el.addEventListener('mousedown', (e) => e.stopPropagation());
     el.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
   });

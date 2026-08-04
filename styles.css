@@ -978,56 +978,16 @@ body {
   gap: 6px;
 }
 
-/* Universal Collapsible Customizer Bottom Dock Spec (Desktop & Mobile) */
-.footer-toggle-bar,
-.mobile-footer-toggle {
-  display: flex;
+/* Collapsed Floating Sphere Icon Spec */
+.collapsed-dock-icon {
+  display: none;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   width: 100%;
-  padding: 6px 12px;
+  height: 100%;
+  color: #fff;
+  font-size: 1.15rem;
   cursor: pointer;
-  user-select: none;
-  border-radius: 12px;
-  transition: background 0.25s ease;
-}
-
-.footer-toggle-bar:hover,
-.mobile-footer-toggle:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.btn-collapse-dock {
-  background: rgba(0, 113, 227, 0.55) !important;
-  color: #fff !important;
-  border-color: rgba(255, 255, 255, 0.4) !important;
-  box-shadow: 0 2px 10px rgba(0, 113, 227, 0.4) !important;
-  font-weight: 600 !important;
-}
-
-.btn-collapse-dock:hover {
-  background: rgba(0, 113, 227, 0.85) !important;
-}
-
-.m-toggle-title {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.m-toggle-hint {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.6);
-  margin-right: 8px;
-}
-
-.toggle-chevron {
-  font-size: 0.85rem;
-  color: #fff;
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .customizer-bar-glass {
@@ -1054,27 +1014,46 @@ body {
   gap: 20px;
   width: 100%;
   flex-wrap: wrap;
-  max-height: 400px;
-  opacity: 1;
-  overflow: hidden;
-  transition: max-height 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-              opacity 0.35s ease,
-              padding 0.35s ease;
 }
 
-/* Universal Collapsed State (Desktop & Mobile): Sleek Glass Pill Dock */
-.customizer-bar-glass.is-collapsed .customizer-body-wrapper,
-.customizer-bar-glass.is-mobile-collapsed .customizer-body-wrapper {
-  max-height: 0 !important;
-  opacity: 0 !important;
+/* Fixed 44px Sphere Morphing Collapsed State (Desktop & Mobile) */
+.customizer-bar-glass.is-collapsed,
+.customizer-bar-glass.is-mobile-collapsed {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  left: auto !important;
+  top: auto !important;
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 50% !important;
   padding: 0 !important;
   margin: 0 !important;
-  pointer-events: none !important;
+  background: rgba(0, 113, 227, 0.85) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 10px 30px rgba(0, 113, 227, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 9999 !important;
 }
 
-.customizer-bar-glass.is-collapsed .toggle-chevron,
-.customizer-bar-glass.is-mobile-collapsed .toggle-chevron {
-  transform: rotate(180deg) !important;
+.customizer-bar-glass.is-collapsed:hover,
+.customizer-bar-glass.is-mobile-collapsed:hover {
+  transform: scale(1.1);
+  background: rgba(0, 113, 227, 1) !important;
+}
+
+.customizer-bar-glass.is-collapsed .collapsed-dock-icon,
+.customizer-bar-glass.is-mobile-collapsed .collapsed-dock-icon {
+  display: flex !important;
+}
+
+.customizer-bar-glass.is-collapsed .customizer-body-wrapper,
+.customizer-bar-glass.is-mobile-collapsed .customizer-body-wrapper {
+  display: none !important;
 }
 
 .canvas-zoom-inline {
