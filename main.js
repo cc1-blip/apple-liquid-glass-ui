@@ -1248,6 +1248,129 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Infinite Spatial Canvas & Viewport Panning / Zoom Physics Engine
+  const workspaceEl = document.getElementById('playground-workspace') || document.querySelector('.playground-workspace');
+  const btnZoomIn = document.getElementById('btn-zoom-in');
+  const btnZoomOut = document.getElementById('btn-zoom-out');
+  const btnResetCanvas = document.getElementById('btn-reset-canvas');
+  const hudZoomVal = document.getElementById('hud-zoom-val');
+
+  let canvasPanX = 20;
+  let canvasPanY = 20;
+  let canvasScale = 1;
+  let isCanvasPanning = false;
+  let startPanMouseX = 0;
+  let startPanMouseY = 0;
+
+  function applyCanvasTransform() {
+    if (!workspaceEl) return;
+    workspaceEl.style.transform = `translate3d(${canvasPanX}px, ${canvasPanY}px, 0px) scale(${canvasScale})`;
+    if (hudZoomVal) hudZoomVal.textContent = `${Math.round(canvasScale * 100)}%`;
+  }
+
+  applyCanvasTransform();
+
+  // 1. Wheel Zoom & Touchpad Pinch-to-zoom
+  document.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) {
+      e.preventDefault();
+      const zoomFactor = e.deltaY < 0 ? 1.08 : 0.92;
+      canvasScale = Math.max(0.35, Math.min(2.2, canvasScale * zoomFactor));
+      applyCanvasTransform();
+    }
+  }, { passive: false });
+
+  // 2. HUD Controls (Zoom In, Zoom Out, Reset)
+  if (btnZoomIn) {
+    btnZoomIn.addEventListener('click', () => {
+      canvasScale = Math.min(2.2, canvasScale + 0.15);
+      applyCanvasTransform();
+    });
+  }
+
+  if (btnZoomOut) {
+    btnZoomOut.addEventListener('click', () => {
+      canvasScale = Math.max(0.35, canvasScale - 0.15);
+      applyCanvasTransform();
+    });
+  }
+
+  if (btnResetCanvas) {
+    btnResetCanvas.addEventListener('click', () => {
+      canvasPanX = 20;
+      canvasPanY = 20;
+      canvasScale = 1;
+      applyCanvasTransform();
+      showToast('视界与无限画布已居中复位');
+    });
+  }
+
+  // 3. Canvas Background Panning (Mouse Drag / Touch Drag on Empty Background)
+  document.addEventListener('mousedown', (e) => {
+    if (e.target.closest('.glass-card') || e.target.closest('.navbar-glass') || e.target.closest('.canvas-control-hud') || e.target.closest('.top-control-bar')) {
+      return;
+    }
+    isCanvasPanning = true;
+    startPanMouseX = e.clientX - canvasPanX;
+    startPanMouseY = e.clientY - canvasPanY;
+    if (workspaceEl) workspaceEl.classList.add('canvas-panning');
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    if (!isCanvasPanning) return;
+    canvasPanX = e.clientX - startPanMouseX;
+    canvasPanY = e.clientY - startPanMouseY;
+    applyCanvasTransform();
+  });
+
+  document.addEventListener('mouseup', () => {
+    if (isCanvasPanning) {
+      isCanvasPanning = false;
+      if (workspaceEl) workspaceEl.classList.remove('canvas-panning');
+    }
+  });
+
+  // Mobile Touch Canvas Panning & Touch Gestures
+  let touchStartDist = 0;
+  let initialScale = 1;
+
+  document.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 2) {
+      touchStartDist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      initialScale = canvasScale;
+    } else if (e.touches.length === 1) {
+      if (e.target.closest('.glass-card') || e.target.closest('.navbar-glass') || e.target.closest('.canvas-control-hud') || e.target.closest('.top-control-bar')) {
+        return;
+      }
+      isCanvasPanning = true;
+      startPanMouseX = e.touches[0].clientX - canvasPanX;
+      startPanMouseY = e.touches[0].clientY - canvasPanY;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchmove', (e) => {
+    if (e.touches.length === 2 && touchStartDist > 0) {
+      const dist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      canvasScale = Math.max(0.35, Math.min(2.2, initialScale * (dist / touchStartDist)));
+      applyCanvasTransform();
+    } else if (e.touches.length === 1 && isCanvasPanning) {
+      canvasPanX = e.touches[0].clientX - startPanMouseX;
+      canvasPanY = e.touches[0].clientY - startPanMouseY;
+      applyCanvasTransform();
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchend', () => {
+    isCanvasPanning = false;
+    touchStartDist = 0;
+  });
+
   // Toast Notification Helper
   function showToast(message) {
     const toast = document.getElementById('toast');

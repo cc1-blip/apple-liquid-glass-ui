@@ -270,7 +270,70 @@ body {
   color: #34c759;
 }
 
-/* Playground Workspace Grid */
+/* Floating Infinite Spatial Canvas Controller HUD */
+.canvas-control-hud {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  padding: 6px 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+}
+
+.hud-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(0, 113, 227, 0.7);
+}
+
+.hud-btn:active {
+  transform: scale(0.92);
+}
+
+.reset-hud {
+  width: auto;
+  padding: 0 12px;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  gap: 6px;
+}
+
+.hud-zoom-val {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  min-width: 45px;
+  text-align: center;
+}
+
+/* 360° Infinite Spatial Canvas & Viewport Spec */
+.app-container {
+  overflow: hidden;
+  position: relative;
+}
+
 .playground-workspace {
   flex: 1;
   min-height: 0;
@@ -280,13 +343,16 @@ body {
   grid-template-areas:
     "ctrl win music switch settings finder safari terminal appsettings collapse"
     "ctrl stack music switch tree finder safari terminal appsettings collapse";
-  gap: 20px;
+  gap: 24px;
   position: relative;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding-bottom: 8px;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
+  overflow: visible;
+  padding: 40px;
+  transform-origin: 0 0;
+  cursor: grab;
+}
+
+.playground-workspace.canvas-panning {
+  cursor: grabbing !important;
 }
 
 /* Glass Card Base Style (Apple Precision Crystal Glass Spec - Symmetrical Dimensions) */
