@@ -1282,10 +1282,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function applyCanvasTransform() {
     if (!workspaceEl) return;
+    if (window.innerWidth <= 768) {
+      workspaceEl.style.transform = 'none';
+      if (hudZoomVal) hudZoomVal.textContent = '100%';
+      return;
+    }
     workspaceEl.style.transform = `translate3d(${canvasPanX}px, ${canvasPanY}px, 0px) scale(${canvasScale})`;
     if (hudZoomVal) hudZoomVal.textContent = `${Math.round(canvasScale * 100)}%`;
   }
 
+  window.addEventListener('resize', applyCanvasTransform);
   applyCanvasTransform();
 
   // 1. Wheel Zoom & Touchpad Pinch-to-zoom

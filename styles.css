@@ -2415,70 +2415,97 @@ body.tint-rose .glass-card {
 }
 
 /* ==========================================================================
-   Mobile Responsive & Touch Optimization Suite (iOS & Android)
+   Mobile Responsive & Touch Optimization Suite (iOS & Android Phone)
    ========================================================================== */
 
-@media (max-width: 900px) {
-  /* 1. Mobile Top Toolbar: Touch Scrollable Compact Bar */
-  .top-control-bar {
-    width: calc(100% - 16px);
-    margin: 8px auto;
-    padding: 10px 12px;
-    gap: 12px;
+@media (max-width: 768px) {
+  /* 1. Mobile App Viewport Container */
+  .app-container {
+    height: auto !important;
+    min-height: 100dvh;
+    padding: 8px 10px 140px 10px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  /* 2. Mobile Navbar: Compact Touch Scrollable Presets */
+  .navbar-glass {
+    padding: 8px 12px !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+    border-radius: 16px !important;
+  }
+
+  .nav-presets {
+    width: 100%;
     overflow-x: auto;
     flex-wrap: nowrap;
+    padding: 4px;
     -webkit-overflow-scrolling: touch;
-    border-radius: 18px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    touch-action: pan-x;
   }
 
-  .param-group {
+  .preset-btn {
     flex-shrink: 0;
-    gap: 6px;
-    min-width: 135px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
   }
 
-  .param-slider {
-    width: 75px;
+  /* 3. Mobile Workspace Layout: Fluid Single-Column Vertical Feed (Zero Truncation) */
+  .playground-workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    padding: 10px 0 140px 0 !important;
+    gap: 16px !important;
+    transform: none !important;
+    overflow: visible !important;
   }
 
-  .tint-picker-group {
-    flex-shrink: 0;
-  }
-
-  .toggle-actions {
-    flex-shrink: 0;
-  }
-
-  /* 2. Workspace Layout: Fluid Vertical Scrollable Column Feed */
-  .workspace {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    padding: 12px;
-    gap: 16px;
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
-  }
-
+  /* 4. Mobile Glass Card Spec: 100% Full Width Response */
   .glass-card {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
-    margin-left: 0 !important;
-    margin-top: 0 !important;
+    margin: 0 !important;
     box-sizing: border-box !important;
   }
 
-  /* Specific Mobile Card Height & Padding Adjustments */
   .glass-card.resizing {
     transition: none !important;
   }
 
-  /* Collapsible Card 12 Mobile Anchoring */
+  /* 5. Bottom Customizer Footer on Mobile Phone */
+  .customizer-bar-glass {
+    position: fixed !important;
+    bottom: 8px !important;
+    left: 8px !important;
+    right: 8px !important;
+    width: calc(100% - 16px) !important;
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    border-radius: 16px !important;
+    max-height: 46vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
+  }
+
+  .customizer-group {
+    min-width: 125px;
+  }
+
+  .customizer-switches {
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .switch-toggle {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+
+  /* 6. Card 12 Mobile Collapsible Anchoring */
   #card-collapse {
     width: 100% !important;
     height: auto !important;
@@ -2488,43 +2515,8 @@ body.tint-rose .glass-card {
     width: 36px !important;
     height: 36px !important;
     margin-left: auto !important;
-    margin-right: 12px !important;
-    margin-top: 12px !important;
-  }
-
-  /* Control Center Sliders Group on Mobile */
-  .glass-sliders-group {
-    justify-content: space-around;
-    width: 100%;
-  }
-
-  .glass-slider-track {
-    width: 56px;
-    height: 150px;
-  }
-}
-
-@media (max-width: 600px) {
-  /* Ultra-compact phone screens (e.g. iPhone SE / 13 Pro / Galaxy) */
-  .top-control-bar {
-    padding: 8px 10px;
-    gap: 10px;
-  }
-
-  .param-group label {
-    font-size: 0.68rem;
-  }
-
-  .param-val {
-    font-size: 0.68rem;
-  }
-
-  .glass-card-header {
-    padding: 12px 14px;
-  }
-
-  .glass-title {
-    font-size: 0.88rem;
+    margin-right: 10px !important;
+    margin-top: 10px !important;
   }
 
   /* Touch Haptic Active Effects for Mobile Tactile Response */
